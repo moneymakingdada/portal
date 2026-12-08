@@ -24,47 +24,22 @@
 .hero__actions { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 2rem; }
 .hero__note { margin-top: 1.1rem; font-size: 0.9rem; color: #94aa9f; }
 
-/* The exchange: request -> SMS -> check. The digits arriving is the one moment of motion. */
-.exchange { position: relative; display: grid; gap: 1.5rem; padding-left: 1.85rem; }
-.exchange::before {
-  content: ""; position: absolute; left: 0.4rem; top: 0.5rem; bottom: 0.5rem; width: 1px;
-  background: linear-gradient(to bottom, rgba(236, 220, 174, 0.55), rgba(255, 255, 255, 0.12));
-}
-.exchange__step { position: relative; }
-.exchange__step::before {
-  content: ""; position: absolute; left: -1.85rem; top: 0.3rem; width: 0.85rem; height: 0.85rem;
-  border-radius: 50%; background: var(--forest-900); border: 2px solid var(--gold-500);
-}
-.exchange__label { margin-bottom: 0.5rem; font-size: 0.9rem; font-weight: 600; color: #b3c5bc; }
-.exchange__code {
-  margin: 0; padding: 0.9rem 1.1rem; overflow-x: auto;
-  background: var(--forest-950); border: 1px solid rgba(255, 255, 255, 0.1); border-radius: var(--radius-m);
-  font-size: 0.84rem; line-height: 1.65; color: #d8e4de;
-}
-.exchange__code code { font-family: inherit; }
-.exchange__result { margin-top: 0.6rem; font-family: var(--font-mono); font-size: 0.9rem; color: var(--gold-200); }
-
+/* What the customer sees: two example texts under an example sender name. */
+.phone { display: grid; gap: 0.9rem; justify-items: start; }
+.phone__label { font-size: 0.85rem; font-weight: 600; letter-spacing: 0.02em; color: #b3c5bc; }
+.phone__note { max-width: 24rem; font-size: 0.85rem; color: #94aa9f; }
 .sms {
   max-width: 24rem; padding: 0.85rem 1.1rem 1rem; color: var(--ink);
   background: #eef3f0; border-radius: 18px 18px 18px 4px;
   box-shadow: 0 22px 44px -22px rgba(0, 0, 0, 0.7);
-  animation: sms-in 0.6s var(--ease) 0.5s both;
+  animation: sms-in 0.6s var(--ease) 0.3s both;
 }
+.sms--later { animation-delay: 0.9s; }
 .sms__from { font-size: 0.8rem; font-weight: 700; color: var(--forest-700); margin-bottom: 0.15rem; }
 .sms__body { font-size: 0.975rem; line-height: 1.7; }
-.sms__code { white-space: nowrap; }
-.sms__digit {
-  display: inline-block; margin-inline: 1px; padding: 0 0.28em;
-  font-family: var(--font-mono); font-weight: 600; color: var(--gold-200);
-  background: var(--forest-900); border-radius: 5px;
-  animation: digit-in 0.45s var(--ease) both;
-  animation-delay: calc(1.2s + var(--i) * 0.14s);
-}
-.exchange__step--last { animation: fade-in 0.7s ease 2.5s both; }
 
 @keyframes sms-in { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
-@keyframes digit-in { from { opacity: 0; transform: translateY(8px) scale(0.85); } to { opacity: 1; transform: none; } }
-@keyframes fade-in { from { opacity: 0; } to { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .sms { animation: none; } }
 
 /* Sections ---------------------------------------------------------------------- */
 .section { padding-block: clamp(4rem, 9vw, 7rem); }
@@ -87,17 +62,50 @@
 .status--soon { color: var(--muted); }
 
 /* How it works: a real sequence, so it is numbered. */
-.steps { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 2rem; margin-top: 3rem; }
-.step { position: relative; padding-top: 1.25rem; border-top: 2px solid var(--forest-800); }
-.step__num { display: block; font-family: var(--font-display); font-size: 2.6rem; line-height: 1; color: var(--forest-700); margin-bottom: 0.75rem; }
-.step__title { font-size: 1.3rem; }
-.step__text { margin-top: 0.5rem; color: var(--ink-soft); }
+.journey { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: clamp(2rem, 6vw, 5rem); }
+.journey__intro { align-self: start; position: sticky; top: 2rem; }
+.journey__list { display: grid; gap: 0; counter-reset: none; }
+.jstep { display: grid; grid-template-columns: 3rem minmax(0, 1fr); gap: 0.5rem 1rem; padding-block: 1.4rem; border-top: 1px solid var(--line); }
+.jstep:last-child { border-bottom: 1px solid var(--line); }
+.jstep__num { font-family: var(--font-display); font-size: 2.2rem; line-height: 1; color: var(--forest-700); }
+.jstep__title { font-size: 1.3rem; }
+.jstep__text { margin-top: 0.4rem; color: var(--ink-soft); max-width: 60ch; }
+.jstep__note { margin-top: 0.6rem; padding-left: 0.75rem; border-left: 2px solid var(--gold-500); font-size: 0.925rem; color: var(--ink-soft); max-width: 60ch; }
+
+/* Sender ID */
+.section__lede--wide { max-width: 62ch; }
+.subhead { margin-top: 3rem; font-family: var(--font-body); font-size: 1.05rem; font-weight: 700; letter-spacing: 0; color: var(--forest-700); }
+.subhead--tight { margin-top: 0; font-size: 1.3rem; font-family: var(--font-display); font-weight: 500; color: var(--ink); }
+.needs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(1.25rem, 3vw, 2.5rem); margin-top: 2.5rem; }
+.need { padding-top: 1rem; border-top: 2px solid var(--forest-800); }
+.need__title { font-family: var(--font-body); font-size: 1rem; font-weight: 700; letter-spacing: 0; }
+.need__list { display: grid; gap: 0.6rem; margin-top: 0.8rem; color: var(--ink-soft); }
+.need__list li { position: relative; padding-left: 1.4rem; }
+.need__list li::before { content: ""; position: absolute; left: 0; top: 0.7em; width: 0.65rem; height: 2px; background: var(--gold-500); }
+.need__text { margin-top: 0.9rem; font-size: 0.9rem; color: var(--muted); }
+.stages { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.5rem; margin-top: 1.25rem; counter-reset: stage; }
+.stage { counter-increment: stage; padding-top: 1rem; border-top: 1px solid var(--line); }
+.stage::before { content: counter(stage); display: block; margin-bottom: 0.4rem; font-family: var(--font-mono); font-size: 0.85rem; font-weight: 600; color: var(--forest-700); }
+.stage__title { font-family: var(--font-body); font-size: 1rem; font-weight: 700; letter-spacing: 0; line-height: 1.35; }
+.stage__text { margin-top: 0.35rem; font-size: 0.925rem; color: var(--ink-soft); }
+.fineprint { margin-top: 2rem; max-width: 70ch; font-size: 0.9rem; color: var(--muted); }
+
+/* One customer vs many */
+.modes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(1.5rem, 4vw, 3.5rem); margin-top: 2.5rem; }
+.mode2 { padding-top: 1rem; border-top: 2px solid var(--forest-800); }
+.mode2__title { font-size: 1.45rem; }
+.mode2__list { display: grid; gap: 0.75rem; margin-top: 1rem; color: var(--ink-soft); }
+.mode2__list li { position: relative; padding-left: 1.4rem; }
+.mode2__list li::before { content: ""; position: absolute; left: 0; top: 0.7em; width: 0.65rem; height: 2px; background: var(--gold-500); }
 
 /* Quickstart */
 .quick { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); gap: clamp(2rem, 5vw, 4.5rem); align-items: start; }
-.quick__points { display: grid; gap: 0.7rem; margin-top: 1.75rem; color: var(--ink-soft); }
+.quick__points { display: grid; gap: 0.7rem; margin-top: 1.25rem; color: var(--ink-soft); }
 .quick__points li { padding-left: 1.4rem; position: relative; }
 .quick__points li::before { content: ""; position: absolute; left: 0; top: 0.7em; width: 0.65rem; height: 2px; background: var(--gold-500); }
+.section__lede + .quick { margin-top: clamp(2.5rem, 5vw, 3.5rem); }
+.quick--second { margin-top: clamp(3rem, 6vw, 5rem); }
+.quick__text { margin-top: 0.5rem; color: var(--ink-soft); }
 .quick__points code { padding: 0.1em 0.35em; background: var(--line-soft); border-radius: 4px; font-size: 0.88em; }
 
 /* Ghana */
@@ -130,15 +138,18 @@
 
 /* Responsive -------------------------------------------------------------------- */
 @media (max-width: 980px) {
-  .hero__grid, .platform, .quick, .faq { grid-template-columns: minmax(0, 1fr); }
-  .platform__intro { position: static; }
-  .steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .hero__grid, .platform, .quick, .faq, .journey { grid-template-columns: minmax(0, 1fr); }
+  .platform__intro, .journey__intro { position: static; }
+  .needs { grid-template-columns: minmax(0, 1fr); }
+  .stages { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .modes { grid-template-columns: minmax(0, 1fr); }
   .lnav__links { display: none; }
   .lnav__actions { margin-left: auto; }
 }
 @media (max-width: 640px) {
   .pitem { grid-template-columns: minmax(0, 1fr); }
-  .steps, .ghana__list { grid-template-columns: minmax(0, 1fr); }
+  .ghana__list, .stages { grid-template-columns: minmax(0, 1fr); }
+  .jstep { grid-template-columns: 2.25rem minmax(0, 1fr); }
   .lnav__actions .btn--outline-light { display: none; }
   .lfoot__links { margin-left: 0; }
 }

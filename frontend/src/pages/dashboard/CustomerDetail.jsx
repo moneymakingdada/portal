@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from "react";
 import { Link, useNavigate, useParams } from "react-router-dom";
 import { IconArrowLeft } from "../../components/icons";
 import { EmptyState, ErrorNote, Loading, StatusBadge, TextField } from "../../components/ui";
+import { APP_NAME } from "../../config";
 import { api, fieldError } from "../../lib/api";
 import { useAuth } from "../../lib/auth";
 import { formatDate, formatDateTime, ghs } from "../../lib/format";
@@ -58,10 +59,13 @@ function EditCustomerForm({ customer, onSaved, onCancel }) {
   );
 }
 
-function Compose({ customerId, customerName, onSent }) {
+export function Compose({ customerId, customerName, onSent }) {
   const { user } = useAuth();
   const businessName = user.organization?.name || "";
   const templates = useApi("/templates");
+  const senders = useApi("/sender-ids");
+  const approved = (senders.data?.results ?? []).filter((s) => s.status === "approved");
+  const [sender, setSender] = useState("");
   const [category, setCategory] = useState("thank_you");
   const [text, setText] = useState("");
   const [dirty, setDirty] = useState(false);
@@ -88,6 +92,7 @@ function Compose({ customerId, customerName, onSent }) {
     try {
       const payload = dirty ? { message: text } : { category };
       if (amount) payload.amount = Number(amount);
+      if (sender) payload.sender_id = sender;
       const result = await api.post(`/customers/${customerId}/messages`, payload);
       setSent(result.body);
       setAmount("");
@@ -123,6 +128,20 @@ function Compose({ customerId, customerName, onSent }) {
           {" "}<Link to="/dashboard/templates">Edit templates</Link>
         </p>
       </div>
+
+      {approved.length > 0 ? (
+        <div className="field">
+          <label className="field__label" htmlFor="compose-sender">Send as</label>
+          <select id="compose-sender" className="field__input" value={sender} onChange={(e) => setSender(e.target.value)}>
+            <option value="">Default sender ({APP_NAME})</option>
+            {approved.map((s) => <option key={s.id} value={s.name}>{s.name}</option>)}
+          </select>
+        </div>
+      ) : senders.data ? (
+        <p className="field__hint">
+          Messages go out as “{APP_NAME}”. <Link to="/dashboard/sender-ids">Request your own sender name</Link> to send under yours.
+        </p>
+      ) : null}
 
       <button type="submit" className="btn btn--forest" disabled={busy || !text.trim()}>
         {busy ? "Sending…" : "Send message"}

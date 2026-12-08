@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { api, fieldError } from "../lib/api";
-import { LEGAL_VERSION } from "../lib/legal";
+import { compareLegalVersion, LEGAL_VERSION } from "../lib/legal";
 import { useAuth } from "../lib/auth";
 import OtpInput from "../components/OtpInput";
 import { TextField } from "../components/ui";
@@ -79,11 +79,28 @@ function DetailsStep({ form, setForm, notice, onSent }) {
   const [error, setError] = useState(null);
   const [showPassword, setShowPassword] = useState(false);
   const [termsProblem, setTermsProblem] = useState(null);
+  const [versionIssue, setVersionIssue] = useState(null);   // null, "page_old" or "server_old"
   const termsBox = useRef(null);
   const set = (name) => (event) => setForm((f) => ({ ...f, [name]: event.target.value }));
 
+  // Ask which Terms version the server needs, so a stale page (or a server still updating) is explained
+  // now and not after the form is filled in. No answer means no warning: the server checks again at sign-up.
+  async function checkVersion() {
+    try {
+      const { terms_version } = (await api.get("/auth/terms")) ?? {};
+      const result = compareLegalVersion(terms_version);
+      setVersionIssue(result === "page_old" || result === "server_old" ? result : null);
+    } catch {
+      /* offline or an older server without this endpoint */
+    }
+  }
+  useEffect(() => {
+    checkVersion();
+  }, []);
+
   async function submit(event) {
     event.preventDefault();
+    if (versionIssue) return;
     if (!form.accept_terms) {                 // say so, don't just leave the button doing nothing
       setTermsProblem(TERMS_PROMPT);
       termsBox.current?.focus();
@@ -102,7 +119,12 @@ function DetailsStep({ form, setForm, notice, onSent }) {
         resend_at: now + r.resend_in * 1000,
       });
     } catch (err) {
-      setError(err);
+      if (err.code === "terms_outdated") {
+        const result = compareLegalVersion(err.extra?.current_version);
+        setVersionIssue(result === "server_old" ? "server_old" : "page_old");   // no version given: reloading is the best guess
+      } else {
+        setError(err);
+      }
       setBusy(false);
     }
   }
@@ -113,6 +135,18 @@ function DetailsStep({ form, setForm, notice, onSent }) {
   return (
     <form className="auth__form" onSubmit={submit} noValidate>
       {notice && <div className="notice notice--info" role="status">{notice}</div>}
+      {versionIssue === "page_old" && (
+        <div className="notice notice--error" role="alert">
+          We've updated our Terms and Privacy Policy since this page loaded. Reload to read the latest version, then sign up.{" "}
+          <button type="button" className="btn btn--link" onClick={() => window.location.reload()}>Reload page</button>
+        </div>
+      )}
+      {versionIssue === "server_old" && (
+        <div className="notice notice--error" role="alert">
+          We're in the middle of an update. Please wait a few minutes, then try again.{" "}
+          <button type="button" className="btn btn--link" onClick={checkVersion}>Check again</button>
+        </div>
+      )}
       {formError && <div className="notice notice--error" role="alert">{formError}</div>}
       <TextField label="Your name" name="full_name" autoComplete="name" required autoFocus
         value={form.full_name} onChange={set("full_name")} error={fieldError(error, "full_name")} />
@@ -146,7 +180,7 @@ function DetailsStep({ form, setForm, notice, onSent }) {
         </label>
         {termsError && <p id="accept-terms-error" className="field__error">{termsError}</p>}
       </div>
-      <button type="submit" className="btn btn--forest btn--block" disabled={busy}>
+      <button type="submit" className="btn btn--forest btn--block" disabled={busy || Boolean(versionIssue)}>
         {busy ? <><span className="spinner" aria-hidden="true" /> Sending code…</> : "Send verification code"}
       </button>
     </form>

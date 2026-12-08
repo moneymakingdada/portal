@@ -183,12 +183,12 @@ CELERY_BEAT_SCHEDULE = {
 
 # ---------------------------------------------------------------------------
 # Product settings
-# ---------------------------------------------------------------------------
 APP_NAME = os.environ.get("APP_NAME", "Portal")
-
 # The version of the Terms of Service and Privacy Policy people accept at sign-up. Change it (and
 # LEGAL_VERSION in frontend/src/lib/legal.js, to the same value) whenever either document changes.
-TERMS_VERSION = os.environ.get("TERMS_VERSION", "2026-10-24")
+# Deliberately NOT an environment variable: a value forgotten in a dashboard would silently disagree
+# with the deployed code and block every sign-up. A test checks that both sides match.
+TERMS_VERSION = "2026-10-27"
 
 
 # Alphanumeric sender ID for platform messages (sign-up codes). Max 11 characters.

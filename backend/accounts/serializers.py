@@ -40,7 +40,10 @@ class SignupSerializer(serializers.Serializer):
 
     def validate_terms_version(self, value):
         if value != settings.TERMS_VERSION:
-            raise ApiError("terms_outdated", "Our terms were just updated. Refresh the page to read and accept them.", 409)
+            raise ApiError(
+                "terms_outdated", "Our terms were just updated. Refresh the page to read and accept them.", 409,
+                current_version=settings.TERMS_VERSION, sent_version=str(value),
+            )
         return value
 
     def validate_full_name(self, value):

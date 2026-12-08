@@ -1,5 +1,6 @@
 import hashlib
 
+from django.conf import settings
 from django.contrib.auth import authenticate, login, logout
 from django.middleware.csrf import get_token
 from rest_framework import status
@@ -32,6 +33,18 @@ class CsrfView(APIView):
 
     def get(self, request):
         return Response({"csrf_token": get_token(request)})
+
+
+class TermsVersionView(APIView):
+    """Which version of the Terms and Privacy Policy sign-up currently requires. The sign-up page asks
+    this on load, so a stale page (or a server still being updated) is explained before anyone fills
+    the form in, instead of failing at the end."""
+    permission_classes = [AllowAny]
+
+    def get(self, request):
+        response = Response({"terms_version": settings.TERMS_VERSION})
+        response["Cache-Control"] = "no-store"
+        return response
 
 
 class MeView(APIView):
