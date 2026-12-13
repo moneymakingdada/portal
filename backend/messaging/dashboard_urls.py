@@ -28,5 +28,6 @@ urlpatterns = [
     path("opt-outs", views.SuppressionListCreateView.as_view()),
     path("opt-outs/<int:pk>", views.SuppressionDeleteView.as_view()),
     path("templates", views.TemplateListCreateView.as_view()),
+    path("templates/library", views.TemplateLibraryView.as_view()),
     path("templates/<uuid:pk>", views.TemplateDetailView.as_view()),
 ]
