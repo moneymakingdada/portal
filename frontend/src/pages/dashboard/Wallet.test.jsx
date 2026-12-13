@@ -84,7 +84,7 @@ describe("Wallet: returning from Paystack", () => {
     });
     renderAt("/dashboard/wallet?reference=portal_pending");
 
-    expect(await screen.findByText(/haven't had confirmation/)).toBeInTheDocument();
+    expect(await screen.findByText(/haven’t had confirmation/)).toBeInTheDocument();
     await user.click(screen.getByRole("button", { name: /check again/i }));
     expect(await screen.findByText(/Payment received/)).toBeInTheDocument();
     expect(call).toBe(2);
@@ -94,7 +94,7 @@ describe("Wallet: returning from Paystack", () => {
     mockGet({ verify: { status: "failed" } });
     renderAt("/dashboard/wallet?reference=portal_bad");
 
-    expect(await screen.findByText(/wasn't completed/)).toBeInTheDocument();
+    expect(await screen.findByText(/wasn’t completed/)).toBeInTheDocument();
     expect(screen.getByText(/portal_bad/)).toBeInTheDocument();
     expect(screen.queryByRole("button", { name: /check again/i })).not.toBeInTheDocument();
   });

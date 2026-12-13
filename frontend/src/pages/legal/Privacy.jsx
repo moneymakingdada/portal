@@ -47,7 +47,7 @@ const sections = [
         </ul>
         <p><strong>About the messages you send</strong></p>
         <ul>
-          <li>The recipient's phone number, the sender name, when it was sent, its status, its price and any error. For customer messages, the text of the message. Verification codes are stored masked.</li>
+          <li>The recipient’s phone number, the sender name, when it was sent, its status, its price and any error. For customer messages, the text of the message. Verification codes are stored masked.</li>
           <li>The contacts you add or upload: names, phone numbers, emails, birth dates and notes, and your opt-out list.</li>
           <li>Bulk lists you paste or upload. The numbers and details are kept only while the batch is running, then cleared (the individual messages stay in your message log).</li>
         </ul>
@@ -61,7 +61,7 @@ const sections = [
         </ul>
         <p><strong>Support</strong></p>
         <ul>
-          <li>What you type to the Help chat and the replies, and tickets you send to our team and our answers. Please don't type passwords, API keys, card numbers or verification codes into the chat.</li>
+          <li>What you type to the Help chat and the replies, and tickets you send to our team and our answers. Please don’t type passwords, API keys, card numbers or verification codes into the chat.</li>
         </ul>
         <p><strong>Technical data</strong></p>
         <ul>
@@ -86,7 +86,7 @@ const sections = [
         </ul>
         <p>
           When a new account or sender ID request arrives, our staff are notified by SMS, including the name, business name,
-          phone number and email involved, so that they can review it. We don't sell your personal information and we don't
+          phone number and email involved, so that they can review it. We don’t sell your personal information and we don’t
           use it for advertising.
         </p>
       </>
@@ -99,13 +99,13 @@ const sections = [
       <>
         <p>We share personal information only where it is needed to run the service:</p>
         <ul>
-          <li><strong>SMS providers and mobile networks</strong>, such as Arkesel and Dexatel and the networks they use (MTN, Telecel, AirtelTigo), who receive the recipient's number, the sender name and the message text in order to deliver it.</li>
+          <li><strong>SMS providers and mobile networks</strong>, such as Arkesel and Dexatel and the networks they use (MTN, Telecel, AirtelTigo), who receive the recipient’s number, the sender name and the message text in order to deliver it.</li>
           <li><strong>Paystack</strong>, which processes top-up payments.</li>
           <li>
             <strong>Our AI provider (Anthropic)</strong>, which powers the Help chat. To answer you, the chat sends what you type
             and the details it looks up on your own account (such as message statuses, recipient numbers, a short preview of message
             text, your wallet balance, payment references and sender ID status) to the provider. Verification codes are never
-            included. The assistant can only look at your own account, and a person on our team handles anything it can't resolve.
+            included. The assistant can only look at your own account, and a person on our team handles anything it can’t resolve.
             Its answers can be wrong; check anything important with our team.
           </li>
           <li><strong>Our hosting and infrastructure providers</strong>, who store and process data for us under their own security commitments.</li>
@@ -163,10 +163,10 @@ const sections = [
           <li>ask us to correct information that is wrong or out of date;</li>
           <li>ask us to delete information we no longer need, or to stop using it;</li>
           <li>object to your information being used for direct marketing;</li>
-          <li>withdraw consent you have given, which doesn't affect what we did before.</li>
+          <li>withdraw consent you have given, which doesn’t affect what we did before.</li>
         </ul>
         <p>
-          To use any of these, contact us (below). We may need to check who you are first. If you're unhappy with our
+          To use any of these, contact us (below). We may need to check who you are first. If you’re unhappy with our
           answer, you can complain to the Data Protection Commission of Ghana.
         </p>
       </>
@@ -189,7 +189,7 @@ const sections = [
     body: (
       <p>
         We use only what the site needs to work: a session cookie that keeps you signed in, a security cookie that protects
-        forms from forgery, and temporary browser storage that lets you resume sign-up if you refresh the page. We don't use
+        forms from forgery, and temporary browser storage that lets you resume sign-up if you refresh the page. We don’t use
         advertising or tracking cookies.
       </p>
     ),
@@ -197,14 +197,14 @@ const sections = [
   {
     id: "children",
     title: "Children",
-    body: <p>{APP_NAME} is not for anyone under 18, and we don't knowingly collect information from children for our own use.</p>,
+    body: <p>{APP_NAME} is not for anyone under 18, and we don’t knowingly collect information from children for our own use.</p>,
   },
   {
     id: "changes",
     title: "Changes to this policy",
     body: (
       <p>
-        We may update this policy. The date above shows the current version. If a change matters, we'll tell you in your
+        We may update this policy. The date above shows the current version. If a change matters, we’ll tell you in your
         dashboard or by email. See also our <Link to="/terms">Terms of Service</Link>.
       </p>
     ),

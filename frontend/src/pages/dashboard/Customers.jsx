@@ -127,7 +127,7 @@ export default function Customers() {
         {!data && loading && <Loading />}
         {data && data.results.length === 0 && (
           <EmptyState title={search ? "No matching customers" : "No customers yet"}>
-            {search ? "Try a different search." : "Add your first customer above, or they'll appear here automatically the first time you message a new phone number."}
+            {search ? "Try a different search." : "Add your first customer above, or they’ll appear here automatically the first time you message a new phone number."}
           </EmptyState>
         )}
         {data && data.results.length > 0 && (

@@ -28,7 +28,7 @@ function GetStarted({ overview }) {
   const hasKey = overview.active_api_keys > 0;
   const hasSent = overview.messages.total > 0;
   const steps = [
-    { done: hasKey, title: "Create a test key", text: "It's free and never sends an SMS.", to: "/dashboard/api-keys", cta: "Create a key" },
+    { done: hasKey, title: "Create a test key", text: "It’s free and never sends an SMS.", to: "/dashboard/api-keys", cta: "Create a key" },
     { done: false, title: "Send and check a code", text: "Copy the two requests from the quickstart.", to: "/dashboard/quickstart", cta: "Open quickstart" },
     { done: hasSent, title: "Go live", text: "Add credit, make a live key, and real codes reach real phones.", to: "/dashboard/wallet", cta: "See your wallet" },
   ];
@@ -111,7 +111,7 @@ export default function Overview() {
         {!recent.data && recent.loading && <Loading />}
         {recent.data && recent.data.results.length === 0 && (
           <EmptyState title="No messages yet">
-            Messages appear here when you send with a live key. Test keys never send an SMS, so they aren't listed.
+            Messages appear here when you send with a live key. Test keys never send an SMS, so they aren’t listed.
           </EmptyState>
         )}
         {recent.data && recent.data.results.length > 0 && (

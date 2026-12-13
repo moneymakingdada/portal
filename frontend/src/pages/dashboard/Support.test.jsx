@@ -48,12 +48,12 @@ describe("Support page", () => {
     await screen.findByText("No tickets yet");
     const send = screen.getByRole("button", { name: "Send to our team" });
     expect(send).toBeDisabled();
-    await user.type(screen.getByLabelText("What's the problem?"), "  Help  ");
+    await user.type(screen.getByLabelText("What’s the problem?"), "  Help  ");
     await user.type(screen.getByLabelText("Details"), "It broke");
     await user.click(send);
     expect(api.post).toHaveBeenCalledWith("/support/tickets", { subject: "Help", details: "It broke" });
     await vi.waitFor(() => expect(api.get).toHaveBeenCalledTimes(2));
-    expect(screen.getByLabelText("What's the problem?")).toHaveValue("");
+    expect(screen.getByLabelText("What’s the problem?")).toHaveValue("");
   });
 
   it("shows the server's message when sending fails and keeps what was typed", async () => {
@@ -62,7 +62,7 @@ describe("Support page", () => {
     api.post = vi.fn().mockRejectedValue(Object.assign(new Error("You've sent a lot of tickets today."), { code: "tickets_rate_limited" }));
     renderPage();
     await screen.findByText("No tickets yet");
-    await user.type(screen.getByLabelText("What's the problem?"), "Help");
+    await user.type(screen.getByLabelText("What’s the problem?"), "Help");
     await user.type(screen.getByLabelText("Details"), "It broke");
     await user.click(screen.getByRole("button", { name: "Send to our team" }));
     expect(await screen.findByRole("alert")).toHaveTextContent("You've sent a lot of tickets today.");

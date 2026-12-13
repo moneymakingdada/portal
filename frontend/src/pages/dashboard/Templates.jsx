@@ -10,10 +10,10 @@ const CATEGORY_LABELS = {
 };
 const CATEGORY_HINTS = {
   thank_you: "Sent after a purchase, or any time you want to say thanks.",
-  birthday: "Sent automatically on a customer's birthday, if you turn that on from Customers.",
+  birthday: "Sent automatically on a customer’s birthday, if you turn that on from Customers.",
   holiday: "For Christmas, Eid, New Year, or any seasonal greeting you send out.",
   welcome: "Sent to a new customer the first time you do business with them.",
-  custom: "The starting text for one-off messages that don't fit another category.",
+  custom: "The starting text for one-off messages that don’t fit another category.",
 };
 const ORDER = ["thank_you", "birthday", "holiday", "welcome", "custom"];
 
@@ -82,7 +82,7 @@ function TemplateCard({ entry, blanks, industries, birthdayOverride, onSaved, on
         <div>
           <h3 className="tplcard__title">{title}</h3>
           {fromLibrary
-            ? <p className="tplcard__hint">{path ? `From the library · ${path}` : "From the library"}</p>
+            ? <p className="tplcard__hint">{path ? `From the library: ${path}` : "From the library"}</p>
             : <p className="tplcard__hint">{CATEGORY_HINTS[entry.category]}</p>}
         </div>
         {entry.used_for_birthday
@@ -103,7 +103,7 @@ function TemplateCard({ entry, blanks, industries, birthdayOverride, onSaved, on
             <textarea id={fieldId} className="field__input tplcard__textarea" rows={3}
               maxLength={480} value={body} onChange={(e) => setBody(e.target.value)} />
             <p className="field__hint">
-              Use {"{customer_name}"}, {"{first_name}"}, {"{business_name}"} and {"{amount}"}: they're filled in when a message sends.
+              Use {"{customer_name}"}, {"{first_name}"}, {"{business_name}"} and {"{amount}"}: they’re filled in when a message sends.
               {fromLibrary && " Anything in [square brackets] is a blank for you to fill in when you send."}
             </p>
             {fieldError(error, "body") && <p className="field__error">{fieldError(error, "body")}</p>}
@@ -136,7 +136,7 @@ function TemplateCard({ entry, blanks, industries, birthdayOverride, onSaved, on
               : !hasBlanks && <button type="button" className="btn btn--link" onClick={() => toggleBirthday(true)} disabled={busy}>Use for birthdays</button>)}
           </div>
           {fromLibrary && hasBlanks && (
-            <p className="field__hint">Birthday messages go out by themselves, so a message with blanks can't be used for them.</p>
+            <p className="field__hint">Birthday messages go out by themselves, so a message with blanks can’t be used for them.</p>
           )}
           {error && !editing && <div className="notice notice--error" role="alert">{error.message}</div>}
         </>
@@ -256,7 +256,7 @@ export default function Templates() {
 
   async function handleReset(entry) {
     const message = entry.source
-      ? "Delete this template? Messages you already sent aren't affected."
+      ? "Delete this template? Messages you already sent aren’t affected."
       : "Reset this to the suggested text? Your version will be deleted.";
     if (!window.confirm(message)) return;
     await api.delete(`/templates/${entry.id}`);

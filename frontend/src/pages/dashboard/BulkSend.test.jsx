@@ -258,7 +258,7 @@ describe("BulkSend", () => {
     await pasteNumbers(user);
     await user.click(screen.getByRole("button", { name: /review before sending/i }));
     await user.click(await screen.findByRole("button", { name: /send to 3 people/i }));
-    expect(await screen.findByText(/you weren't charged/i)).toBeInTheDocument();
+    expect(await screen.findByText(/you weren’t charged/i)).toBeInTheDocument();
   });
 
   it("lists recent bulk sends with their counts", async () => {

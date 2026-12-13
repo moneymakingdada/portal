@@ -135,9 +135,9 @@ export function Compose({ customerId, customerName, onSent }) {
           value={text} onChange={(e) => { setText(e.target.value); setDirty(true); }} />
         <p className="field__hint">
           {picked
-            ? `From the “${picked}” template. Edit it freely; this won't change your saved templates.`
+            ? `From the “${picked}” template. Edit it freely; this won’t change your saved templates.`
             : dirty
-              ? "Edited — this won't change your saved template."
+              ? "Edited. This won’t change your saved template."
               : "From your " + CATEGORY_LABELS[category].toLowerCase() + " template."}
           {" "}<Link to="/dashboard/templates">Edit templates</Link>
         </p>

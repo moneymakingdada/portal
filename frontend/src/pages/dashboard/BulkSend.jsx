@@ -64,7 +64,7 @@ function Progress({ campaign }) {
   if (campaign.status === "failed") {
     return (
       <div className="notice notice--error" role="alert">
-        This bulk send couldn't be started, so nothing was sent and you weren't charged. Try again in a moment.
+        This bulk send couldn’t be started, so nothing was sent and you weren’t charged. Try again in a moment.
       </div>
     );
   }
@@ -83,7 +83,7 @@ function Progress({ campaign }) {
       {campaign.cost_pesewas ? <> for {ghs(campaign.cost_pesewas)}</> : null}.
       {settled && <> {settled}.</>}
       {skipped && <> Skipped: {skipped}.</>}
-      {campaign.failed > 0 && <> {pluralize(campaign.failed, "message")} hit an error and weren't sent.</>}
+      {campaign.failed > 0 && <> {pluralize(campaign.failed, "message")} hit an error and weren’t sent.</>}
     </div>
   );
 }
@@ -122,7 +122,7 @@ function ReviewPanel({ review, sending, onSend, error }) {
 
       {(warnings.bad_birth_dates > 0 || warnings.bad_emails > 0) && (
         <p className="field__hint">
-          {warnings.bad_birth_dates > 0 && `${pluralize(warnings.bad_birth_dates, "birth date")} couldn't be read and will be left blank. `}
+          {warnings.bad_birth_dates > 0 && `${pluralize(warnings.bad_birth_dates, "birth date")} couldn’t be read and will be left blank. `}
           {warnings.bad_emails > 0 && `${pluralize(warnings.bad_emails, "email address", "email addresses")} looked wrong and will be left blank.`}
         </p>
       )}
@@ -148,7 +148,7 @@ function ReviewPanel({ review, sending, onSend, error }) {
       {error && <div className="notice notice--error" role="alert">{error}</div>}
 
       <button type="button" className="btn btn--forest" onClick={onSend} disabled={!canSend}>
-        {sending ? "Sending…" : s.to_send > 0 ? `Send to ${pluralize(s.to_send, "person", "people")} · ${ghs(s.cost_pesewas)}` : "Send"}
+        {sending ? "Sending…" : s.to_send > 0 ? `Send to ${pluralize(s.to_send, "person", "people")} for ${ghs(s.cost_pesewas)}` : "Send"}
       </button>
     </section>
   );
@@ -202,7 +202,7 @@ export default function BulkSend() {
 
   const approved = (senders.data?.results ?? []).filter((s) => s.status === "approved");
 
-  /** Any change to what's being sent invalidates the review, so you never send something you didn't review. */
+  /** Any change to what’s being sent invalidates the review, so you never send something you didn’t review. */
   function changed(setter) {
     return (value) => {
       setter(value);
@@ -394,7 +394,7 @@ export default function BulkSend() {
             {blanks.length > 0 && (
               <p className="blanknote" role="status">
                 Fill in {blanks.map((b) => `[${b}]`).join(", ")} before sending, or take {blanks.length > 1 ? "them" : "it"} out.
-                Everyone gets the same message, so a blank can't be different for each person.
+                Everyone gets the same message, so a blank can’t be different for each person.
               </p>
             )}
             {fieldErrors.message && <p className="field__error">{fieldErrors.message}</p>}
@@ -405,7 +405,7 @@ export default function BulkSend() {
             <span>
               <strong>Save these people to my customers</strong>
               <span className="field__hint">
-                Keeps their names, emails and birth dates. If your list includes birth dates and automatic birthday messages are on, they'll get a birthday message too.
+                Keeps their names, emails and birth dates. If your list includes birth dates and automatic birthday messages are on, they’ll get a birthday message too.
               </span>
             </span>
           </label>

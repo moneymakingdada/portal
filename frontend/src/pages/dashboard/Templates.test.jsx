@@ -141,7 +141,7 @@ describe("Templates page", () => {
       setupBirthday([...CORE, SAVED]);
       await screen.findByRole("heading", { name: "Saved from the library" });
       expect(screen.queryByRole("button", { name: "Use for birthdays" })).toBeNull();
-      expect(screen.getByText(/can't be used for them/)).toBeInTheDocument();
+      expect(screen.getByText(/can’t be used for them/)).toBeInTheDocument();
     });
 
     it("shows which one is in use, lets you stop, and tells you the built-in birthday text is on hold", async () => {

@@ -7,12 +7,12 @@ import { useApi } from "../../lib/useApi";
 const FAILURE_REASONS = {
   provider_rejected: "Rejected by the SMS provider",
   provider_unreachable: "SMS provider was unreachable",
-  provider_not_configured: "SMS provider isn't configured",
-  queue_unavailable: "Couldn't be queued",
+  provider_not_configured: "SMS provider isn’t configured",
+  queue_unavailable: "Couldn’t be queued",
 };
 
 const CATEGORY_LABELS = {
-  otp: "OTP", sms: "SMS", thank_you: "Thank you", birthday: "Birthday", holiday: "Holiday",
+  otp: "OTP", thank_you: "Thank you", birthday: "Birthday", holiday: "Holiday",
   welcome: "Welcome", custom: "Custom",
 };
 
@@ -27,7 +27,6 @@ const STATUS_FILTERS = [
 const CATEGORY_FILTERS = [
   { value: "", label: "All types" },
   { value: "otp", label: "OTP" },
-  { value: "sms", label: "SMS" },
   { value: "thank_you", label: "Thank you" },
   { value: "birthday", label: "Birthday" },
   { value: "holiday", label: "Holiday" },
@@ -49,7 +48,7 @@ export default function Messages() {
   return (
     <>
       <PageHeader title="Messages">
-        Every message sent with a live key — verification codes and customer messages alike.
+        Every message sent with a live key, verification codes and customer messages alike.
       </PageHeader>
 
       <section className="panel" aria-label="Message log">

@@ -33,7 +33,7 @@ export default function TicketForm({ onCreated, initialSubject = "", submitLabel
   const ready = subject.trim() && details.trim();
   return (
     <form className="ticketform" onSubmit={submit} noValidate>
-      <TextField label="What's the problem?" value={subject} maxLength={MAX_SUBJECT} required
+      <TextField label="What’s the problem?" value={subject} maxLength={MAX_SUBJECT} required
         onChange={(e) => setSubject(e.target.value)} error={fieldError(error, "subject")} />
       <div className="field">
         <label className="field__label" htmlFor="ticket-details">Details</label>

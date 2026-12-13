@@ -4,7 +4,7 @@ const SAVED = "__saved";
 
 /**
  * "Start from a template": choose an industry, then a ready-made wording. `onPick({ body, label })` gets the
- * wording; the form decides what to do with it. `saved` is the organization's own library-sourced templates.
+ * wording; the form decides what to do with it. `saved` is the organization’s own library-sourced templates.
  */
 export default function TemplatePicker({ industries, saved = [], onPick }) {
   const id = useId();

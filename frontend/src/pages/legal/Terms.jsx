@@ -12,7 +12,7 @@ const sections = [
         <p>
           These terms are an agreement between you and {COMPANY.name} (“we”, “us”) about your use of {APP_NAME}, our service
           for sending one-time verification codes and other text messages (SMS) in Ghana. By creating an account you agree
-          to these terms and to our <Link to="/privacy">Privacy Policy</Link>. If you don't agree, please don't create an account.
+          to these terms and to our <Link to="/privacy">Privacy Policy</Link>. If you don’t agree, please don’t create an account.
         </p>
         <p>
           If you sign up for a business, you confirm that you have the authority to accept these terms on its behalf, and
@@ -57,14 +57,14 @@ const sections = [
         <ul>
           <li>Test keys send no SMS and cost nothing. Live keys send real messages and are charged to your wallet.</li>
           <li>
-            Messages travel through SMS providers and the mobile networks (MTN, Telecel, AirtelTigo and others). We can't
+            Messages travel through SMS providers and the mobile networks (MTN, Telecel, AirtelTigo and others). We can’t
             promise that a message will arrive, or when. A message is only shown as “Delivered” when the provider reports it.
           </li>
           <li>
-            The Help chat is an automated assistant. It can be wrong, it is not legal, tax or financial advice, and it can't change
+            The Help chat is an automated assistant. It can be wrong, it is not legal, tax or financial advice, and it can’t change
             your account, give refunds or make promises on our behalf. Anything that matters should be confirmed by our team.
           </li>
-          <li>We may improve, change or retire features. Where we can, we'll tell you first if a change affects you.</li>
+          <li>We may improve, change or retire features. Where we can, we’ll tell you first if a change affects you.</li>
         </ul>
       </>
     ),
@@ -82,7 +82,7 @@ const sections = [
         <ul>
           <li>Payments are taken by Paystack. We never see or store your card details or Mobile Money PIN.</li>
           <li>A message is charged when it is accepted for sending. If the provider then rejects it, we refund it to your wallet automatically.</li>
-          <li>Wallet credit is not cash and can't be withdrawn. Unused credit is not refundable, except where the law requires it or we agree otherwise.</li>
+          <li>Wallet credit is not cash and can’t be withdrawn. Unused credit is not refundable, except where the law requires it or we agree otherwise.</li>
           <li>A daily spend limit protects your wallet from mistakes and runaway code. It is set on your account and we may change it.</li>
           <li>Any free starter credit is a gift: we may change or stop offering it.</li>
         </ul>
@@ -117,7 +117,7 @@ const sections = [
       <>
         <p>You must not use {APP_NAME} to:</p>
         <ul>
-          <li>send spam, or messages to people who haven't agreed to hear from you;</li>
+          <li>send spam, or messages to people who haven’t agreed to hear from you;</li>
           <li>deceive or defraud anyone, including phishing, scams, fake prizes or pretending to be a bank, a government body, a mobile network or another person or business;</li>
           <li>send unlawful, threatening, abusive, hateful or sexually explicit content;</li>
           <li>flood a phone number with codes or messages, or use verification codes to harass someone;</li>
@@ -153,7 +153,7 @@ const sections = [
         <p>
           We may suspend or close your account, with or without notice, if you break these terms, if we think it is needed to
           prevent fraud, abuse or harm, if a network, provider or authority requires it, or if the law requires it. Where
-          it is reasonable we'll tell you why.
+          it is reasonable we’ll tell you why.
         </p>
         <p>You can stop using {APP_NAME} at any time and ask us to close your account. Sections that by their nature should continue to apply will do so after closure.</p>
       </>
@@ -176,11 +176,11 @@ const sections = [
     body: (
       <>
         <p>
-          The service is provided “as is”. We work hard to keep it running but we can't promise it will always be available
+          The service is provided “as is”. We work hard to keep it running but we can’t promise it will always be available
           or error-free, and we are not responsible for the mobile networks, SMS providers or payment providers that it depends on.
         </p>
         <p>
-          Nothing in these terms limits liability that the law doesn't allow us to limit. Beyond that, we are not liable for
+          Nothing in these terms limits liability that the law doesn’t allow us to limit. Beyond that, we are not liable for
           indirect or consequential loss, lost profit or lost business, or for messages that are delayed or not delivered.
           Our total liability for any claim is limited to the amount you paid us in the three months before it arose.
         </p>
@@ -195,9 +195,9 @@ const sections = [
     title: "Changes to these terms",
     body: (
       <p>
-        We may update these terms. The date above shows the current version. If a change matters, we'll tell you in your
+        We may update these terms. The date above shows the current version. If a change matters, we’ll tell you in your
         dashboard or by email before it applies. If you keep using {APP_NAME} after that, you accept the new terms. If you
-        don't, you can close your account.
+        don’t, you can close your account.
       </p>
     ),
   },
@@ -206,8 +206,8 @@ const sections = [
     title: "Governing law",
     body: (
       <p>
-        These terms are governed by the laws of Ghana. If we have a disagreement, let's try to sort it out together first. If
-        we can't, the courts of Ghana will decide it.
+        These terms are governed by the laws of Ghana. If we have a disagreement, let’s try to sort it out together first. If
+        we can’t, the courts of Ghana will decide it.
       </p>
     ),
   },
@@ -227,7 +227,7 @@ export default function Terms() {
   return (
     <LegalLayout
       title="Terms of Service"
-      summary={`Use ${APP_NAME} honestly, only message people you're allowed to, keep your keys safe, and pay for what you send. We'll do our best to deliver, but the networks decide the rest.`}
+      summary={`Use ${APP_NAME} honestly, only message people you’re allowed to, keep your keys safe, and pay for what you send. We’ll do our best to deliver, but the networks decide the rest.`}
       sections={sections}
     />
   );

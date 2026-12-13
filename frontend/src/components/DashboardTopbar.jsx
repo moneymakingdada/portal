@@ -9,7 +9,7 @@ import { IconLogout, IconMessage, IconWallet } from "./icons";
 /** Balances and the account menu, shown above every dashboard page. */
 export default function DashboardTopbar() {
   const { user, signOut } = useAuth();
-  const { data, reload } = useApi("/wallet"); // fails quietly: a stale/missing balance shouldn't block the page
+  const { data, reload } = useApi("/wallet"); // fails quietly: a stale/missing balance shouldn’t block the page
   useEffect(() => onWalletChanged(reload), [reload]);
 
   return (

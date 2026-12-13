@@ -7,7 +7,7 @@ import { formatDateTime, ghs, number, signedGhs } from "../../lib/format";
 import { useApi } from "../../lib/useApi";
 import { notifyWalletChanged } from "../../lib/walletEvents";
 
-/** What to tell someone who has just come back from Paystack's checkout page. */
+/** What to tell someone who has just come back from Paystack’s checkout page. */
 function PaymentResult({ result, onCheckAgain, checking }) {
   if (!result) return null;
   return (
@@ -36,7 +36,7 @@ function TopUpForm() {
     <form className="topup" onSubmit={submit} noValidate>
       <TextField label="Amount (GHS)" name="amount" type="number" inputMode="decimal" min="0" step="0.01"
         placeholder="50.00" value={amount} onChange={(e) => setAmount(e.target.value)}
-        hint="You'll pay on Paystack's secure checkout page." />
+        hint="You’ll pay on Paystack’s secure checkout page." />
       <button type="submit" className="btn btn--forest" disabled={!valid || checkout.busyKey !== null}>
         {checkout.busyKey ? "Opening Paystack…" : "Pay with Paystack"}
       </button>
@@ -69,13 +69,13 @@ export default function Wallet() {
         setPendingRef(reference);
         setResult({
           tone: "info", retry: true,
-          message: "We haven't had confirmation of that payment yet. If you completed it, your balance will update shortly.",
+          message: "We haven’t had confirmation of that payment yet. If you completed it, your balance will update shortly.",
         });
       } else {
         setPendingRef(null);
         setResult({
           tone: "error",
-          message: `That payment wasn't completed. If you were charged, contact support and quote reference ${reference}.`,
+          message: `That payment wasn’t completed. If you were charged, contact support and quote reference ${reference}.`,
         });
       }
     } catch (err) {
@@ -92,7 +92,7 @@ export default function Wallet() {
   useEffect(() => {
     if (!reference || handled.current === reference) return;
     handled.current = reference;
-    setSearchParams({}, { replace: true });   // tidy the address bar (also drops Paystack's trxref)
+    setSearchParams({}, { replace: true });   // tidy the address bar (also drops Paystack’s trxref)
     checkPayment(reference);
   }, [reference, setSearchParams, checkPayment]);
 

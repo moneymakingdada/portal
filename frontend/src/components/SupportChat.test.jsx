@@ -103,12 +103,12 @@ describe("SupportChat", () => {
       ? Promise.resolve({ id: 42 }) : Promise.resolve(reply({ reply: "I can't look into this right now.", handoff_suggested: true })));
     await openChat(user);
     await user.type(await input(), "hi{Enter}");
-    await user.type(await screen.findByLabelText("What's the problem?"), "No SMS");
+    await user.type(await screen.findByLabelText("What’s the problem?"), "No SMS");
     await user.type(screen.getByLabelText("Details"), "Nothing arrives");
     await user.click(screen.getByRole("button", { name: "Send to our team" }));
     expect(await screen.findByText(/ticket #42 opened/i)).toBeInTheDocument();
     expect(api.post).toHaveBeenCalledWith("/support/tickets", { subject: "No SMS", details: "Nothing arrives" });
-    expect(screen.queryByLabelText("What's the problem?")).toBeNull();
+    expect(screen.queryByLabelText("What’s the problem?")).toBeNull();
     expect(screen.getByRole("link", { name: /support page/i })).toHaveAttribute("href", "/dashboard/support");
   });
 
@@ -124,7 +124,7 @@ describe("SupportChat", () => {
     const user = userEvent.setup();
     setup({ available: false });
     await openChat(user);
-    expect(await screen.findByLabelText("What's the problem?")).toBeInTheDocument();
+    expect(await screen.findByLabelText("What’s the problem?")).toBeInTheDocument();
     expect(screen.queryByRole("textbox", { name: /your message/i })).toBeNull();
   });
 
@@ -133,7 +133,7 @@ describe("SupportChat", () => {
     setup();
     await openChat(user);
     await user.click(await screen.findByRole("button", { name: /talk to a person/i }));
-    expect(await screen.findByLabelText("What's the problem?")).toBeInTheDocument();
+    expect(await screen.findByLabelText("What’s the problem?")).toBeInTheDocument();
   });
 
   it("starts fresh on New chat, without the old conversation id", async () => {

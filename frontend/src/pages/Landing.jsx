@@ -21,7 +21,7 @@ const JOURNEY = [
   },
   {
     title: "Add credit",
-    text: "Top up your prepaid wallet on Paystack's secure checkout page, with an amount of your choice or one of the ready-made SMS plans. Each message is charged when it is sent, and a message that fails is refunded automatically.",
+    text: "Top up your prepaid wallet on Paystack’s secure checkout page, with an amount of your choice or one of the ready-made SMS plans. Each message is charged when it is sent, and a message that fails is refunded automatically.",
   },
   {
     title: "Message one customer",
@@ -48,9 +48,9 @@ const SENDER_STAGES = [
 
 const SINGLE = [
   "Open a customer in the dashboard, choose a message type and send.",
-  "The suggested wording fills in with the customer's name and your business name. Edit it for this one message, or change your saved templates.",
+  "The suggested wording fills in with the customer’s name and your business name. Edit it for this one message, or change your saved templates.",
   "Choose Send as to use your approved sender name.",
-  "Save a customer's birthday and your birthday message goes out on the day. It's on by default, and you can switch it off on your Customers page.",
+  "Save a customer’s birthday and your birthday message goes out on the day. It’s on by default, and you can switch it off on your Customers page.",
   "From your own app, one call to /messages/send does the same.",
 ];
 
@@ -85,7 +85,7 @@ const GROUPS = [
       { name: "Customers", status: "available", text: "Keep names, numbers, emails and birthdays. Bulk sends can save the people you message as customers." },
       { name: "Template library", status: "available", text: "Ready-made messages grouped by industry and category, such as order updates, appointment reminders and fee notices. Save the ones you like, then fill in the blanks like [time] when you send." },
       { name: "Your own templates", status: "available", text: "Keep the suggested wording, or write your own for any category. It becomes your default from then on." },
-      { name: "Automatic birthday messages", status: "available", text: "Every customer with a birthday on file gets your birthday message on the day, or a library message you pick for it. It's on by default, and you can switch it off on your Customers page." },
+      { name: "Automatic birthday messages", status: "available", text: "Every customer with a birthday on file gets your birthday message on the day, or a library message you pick for it. It’s on by default, and you can switch it off on your Customers page." },
     ],
   },
   {
@@ -100,10 +100,10 @@ const GROUPS = [
   {
     title: "Protection",
     items: [
-      { name: "Rate limits", status: "available", text: "Code requests are limited per phone number, per end-user address and per account, and bulk sends are limited too, so a bot can't run up your bill." },
+      { name: "Rate limits", status: "available", text: "Code requests are limited per phone number, per end-user address and per account, and bulk sends are limited too, so a bot can’t run up your bill." },
       { name: "Daily spend cap", status: "available", text: "One ceiling on what an account can spend in a day, shared across codes, customer messages and bulk sends." },
       { name: "Opt-outs", status: "available", text: "A number that has opted out is skipped and never charged." },
-      { name: "Automatic refunds", status: "available", text: "If a message can't be sent, it is marked failed and its cost returns to your wallet." },
+      { name: "Automatic refunds", status: "available", text: "If a message can’t be sent, it is marked failed and its cost returns to your wallet." },
       { name: "Delivery webhooks", status: "soon", text: "Get a callback on your server when a message is delivered or fails." },
     ],
   },
@@ -113,22 +113,22 @@ const GHANA = [
   { title: "Numbers as people write them", text: "024 123 4567, 24 123 4567, 233241234567 and +233241234567 all become the same number before anything is sent." },
   { title: "Cedis, counted in pesewas", text: "Prices and balances are in GHS. Every charge is a whole number of pesewas, so the ledger always adds up." },
   { title: "Billed per message segment", text: "A single SMS segment holds about 160 characters, or about 70 if the text has special characters. Longer messages are split into more segments." },
-  { title: "Codes that can't be read back", text: "Codes are stored only as keyed hashes, and the message text in your log has the code masked." },
+  { title: "Codes that can’t be read back", text: "Codes are stored only as keyed hashes, and the message text in your log has the code masked." },
 ];
 
 const FAQ = [
-  { q: "Do I need a business to use it?", a: "No. When you request a sender ID you say whether it is for an individual, which needs your Ghana Card, or a business, which needs its registration certificate. The dashboard, wallet and sending tools are the same either way. The service is meant for businesses, developers and organisations, so it isn't for personal messages to friends and family." },
+  { q: "Do I need a business to use it?", a: "No. When you request a sender ID you say whether it is for an individual, which needs your Ghana Card, or a business, which needs its registration certificate. The dashboard, wallet and sending tools are the same either way. The service is meant for businesses, developers and organisations, so it isn’t for personal messages to friends and family." },
   { q: "What do I need to request a sender ID?", a: "A name of 3 to 11 letters, numbers or spaces, a sample message of at least 10 characters, a signed letter of authorization (PDF or Word, up to 5 MB), and either your Ghana Card (individual) or your business registration certificate (business) as a PDF, JPG or PNG up to 5 MB. The dashboard gives you a sample letter to download." },
-  { q: "How long does a sender ID take?", a: "We review your documents, then ask the networks to whitelist the name, which can take up to 72 hours. Approval isn't guaranteed. If a request is rejected you will see the reason, and you can fix it and resubmit." },
-  { q: "What name do my messages show before it is approved?", a: `The platform's default name, “${APP_NAME}”. Once your sender ID is approved, choose it from the Send as list when you send from the dashboard, or pass it as sender_id in the API.` },
+  { q: "How long does a sender ID take?", a: "We review your documents, then ask the networks to whitelist the name, which can take up to 72 hours. Approval isn’t guaranteed. If a request is rejected you will see the reason, and you can fix it and resubmit." },
+  { q: "What name do my messages show before it is approved?", a: `The platform’s default name, “${APP_NAME}”. Once your sender ID is approved, choose it from the Send as list when you send from the dashboard, or pass it as sender_id in the API.` },
   { q: "Can I have more than one sender ID?", a: "Yes, up to 10, with up to 3 waiting for review at a time." },
   { q: "How many numbers can I send to at once?", a: "Up to 2,000 numbers per bulk send, from a pasted list or a CSV, Excel or text file of up to 2 MB. Duplicates are removed, and you see a review with the total cost before anything is sent." },
-  { q: "How do I pay?", a: "Top up your prepaid wallet on Paystack's secure checkout page, with an amount of your choice or a ready-made SMS plan. Each message is charged when it is sent." },
+  { q: "How do I pay?", a: "Top up your prepaid wallet on Paystack’s secure checkout page, with an amount of your choice or a ready-made SMS plan. Each message is charged when it is sent." },
   { q: "Do I have to pay to try it?", a: "Test keys are free. They never send an SMS, so you can build the whole API flow before spending anything. Messages you send from the dashboard are real and are charged to your wallet." },
   { q: "Which phone numbers work?", a: "Ghana mobile numbers. Enter them as 024 123 4567, 24 123 4567, 233241234567 or +233241234567 and we convert them to one format." },
-  { q: "What happens if a message can't be sent?", a: "It's marked failed in your message log and its cost goes back to your wallet." },
+  { q: "What happens if a message can’t be sent?", a: "It’s marked failed in your message log and its cost goes back to your wallet." },
   { q: "What happens to numbers that opted out?", a: "They are skipped and never charged." },
-  { q: "How do birthday messages work?", a: "Add a customer's birthday and your birthday template goes out to them on the day, without any API call. It's on by default, and you can switch it off from your Customers page at any time." },
+  { q: "How do birthday messages work?", a: "Add a customer’s birthday and your birthday template goes out to them on the day, without any API call. It’s on by default, and you can switch it off from your Customers page at any time." },
   { q: "How are one-time codes protected?", a: "A code is stored only as a keyed hash, works once, expires after the time you choose (up to 10 minutes) and locks after three wrong attempts. Requests are rate-limited per number, per end-user address and per account." },
 ];
 
@@ -150,11 +150,11 @@ function Nav() {
       </div>
       <div className="lnav__actions">
         {status === "authed" ? (
-          <Link to="/dashboard" className="btn btn--gold btn--small">Open dashboard</Link>
+          <Link to="/dashboard" className="btn btn--accent btn--small">Open dashboard</Link>
         ) : (
           <>
             <Link to="/login" className="btn btn--outline-light btn--small">Log in</Link>
-            <Link to="/signup" className="btn btn--gold btn--small">Create account</Link>
+            <Link to="/signup" className="btn btn--accent btn--small">Create account</Link>
           </>
         )}
       </div>
@@ -191,7 +191,7 @@ export default function Landing() {
         <Nav />
         <div className="hero__grid container">
           <div className="hero__copy">
-            <h1 className="hero__title">Send SMS under your own name, to one customer or a whole list.</h1>
+            <h1 className="hero__title">Send SMS under <span className="hero__name">your own name</span>, to one customer or a whole list.</h1>
             <p className="hero__lede">
               Register your sender ID, add credit to a prepaid wallet, then message your customers one at a time or in
               bulk, from the dashboard or through an API. The steps are the same whether you work as an individual or
@@ -199,9 +199,9 @@ export default function Landing() {
             </p>
             <div className="hero__actions">
               {status === "authed" ? (
-                <Link to="/dashboard" className="btn btn--gold">Open your dashboard</Link>
+                <Link to="/dashboard" className="btn btn--accent">Open your dashboard</Link>
               ) : (
-                <Link to="/signup" className="btn btn--gold">Create an account</Link>
+                <Link to="/signup" className="btn btn--accent">Create an account</Link>
               )}
               <a href="#how" className="btn btn--outline-light">See how it works</a>
             </div>
@@ -217,7 +217,7 @@ export default function Landing() {
             <div className="journey__intro">
               <h2 id="how-title" className="section__title">From sign-up to your first message</h2>
               <p className="section__lede">
-                A sender ID takes the longest to be approved, so request it early. You don't have to wait: you can add
+                A sender ID takes the longest to be approved, so request it early. You don’t have to wait: you can add
                 credit and start sending under the default name straight away.
               </p>
             </div>
@@ -278,7 +278,7 @@ export default function Landing() {
               ))}
             </ol>
             <p className="fineprint">
-              Approval isn't guaranteed. We may refuse a name, for example one that imitates a bank, a government body or
+              Approval isn’t guaranteed. We may refuse a name, for example one that imitates a bank, a government body or
               a mobile network, or if the paperwork turns out to be false.
             </p>
           </div>
@@ -326,7 +326,7 @@ export default function Landing() {
                 <p className="quick__text">Two calls: send a code, then check what your user typed.</p>
                 <ul className="quick__points">
                   <li>Write numbers any way you like; we convert them.</li>
-                  <li>Pass <code>client_ip</code> with the end user's address to get per-user limits.</li>
+                  <li>Pass <code>client_ip</code> with the end user’s address to get per-user limits.</li>
                   <li>Create keys in the dashboard: <code>sk_test_…</code> or <code>sk_live_…</code>.</li>
                 </ul>
               </div>
@@ -354,7 +354,7 @@ export default function Landing() {
             <div className="platform__intro">
               <h2 id="platform-title" className="section__title">Everything in the platform</h2>
               <p className="section__lede">
-                What you can use today and what's coming next. Anything marked Available is running now and
+                What you can use today and what’s coming next. Anything marked Available is running now and
                 appears in your dashboard.
               </p>
             </div>
@@ -411,7 +411,7 @@ export default function Landing() {
           <div className="container cta__inner">
             <h2 className="cta__title">Ready to send your first message?</h2>
             <div className="cta__actions">
-              <Link to={status === "authed" ? "/dashboard" : "/signup"} className="btn btn--gold">
+              <Link to={status === "authed" ? "/dashboard" : "/signup"} className="btn btn--accent">
                 {status === "authed" ? "Open your dashboard" : "Create an account"}
               </Link>
               {status !== "authed" && <Link to="/login" className="btn btn--outline-light">Log in</Link>}

@@ -57,7 +57,7 @@ describe("Landing: the journey from sign-up to sending", () => {
     expect(box.getByText(/business registration certificate/)).toBeInTheDocument();
     expect(box.getByText(/up to 72 hours/)).toBeInTheDocument();
     expect(box.getByText(/3 to 11 letters, numbers or spaces/)).toBeInTheDocument();
-    expect(box.getByText(/Approval isn't guaranteed/)).toBeInTheDocument();
+    expect(box.getByText(/Approval isn’t guaranteed/)).toBeInTheDocument();
   });
 
   it("covers sending to one customer and to many, with the bulk limits", () => {

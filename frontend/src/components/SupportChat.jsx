@@ -6,9 +6,9 @@ import TicketForm from "./TicketForm";
 import "../styles/support.css";
 
 const MAX_CHARS = 1000;
-const GREETING = "Hi! I can look at your wallet, messages, sender IDs and payments and tell you what's going on. What do you need help with?";
+const GREETING = "Hi! I can look at your wallet, messages, sender IDs and payments and tell you what’s going on. What do you need help with?";
 
-/** Floating help chat. Every reply is shown as plain text: the model's words are never treated as HTML. */
+/** Floating help chat. Every reply is shown as plain text: the model’s words are never treated as HTML. */
 export default function SupportChat() {
   const [open, setOpen] = useState(false);
   const [available, setAvailable] = useState(null);       // null = not asked yet
@@ -27,7 +27,7 @@ export default function SupportChat() {
     let alive = true;
     api.get("/support/chat").then(
       (r) => alive && setAvailable(Boolean(r?.assistant_available)),
-      () => alive && setAvailable(true),                  // can't tell: let them try, a real error will show
+      () => alive && setAvailable(true),                  // can’t tell: let them try, a real error will show
     );
     return () => { alive = false; };
   }, [open, available]);
@@ -109,7 +109,7 @@ export default function SupportChat() {
             {available ? (
               <p className="chat__msg chat__msg--assistant">{GREETING}</p>
             ) : (
-              <p className="chat__msg chat__msg--assistant">The assistant isn't available right now. Tell our team what's wrong and we'll reply here and by SMS.</p>
+              <p className="chat__msg chat__msg--assistant">The assistant isn’t available right now. Tell our team what’s wrong and we’ll reply here and by SMS.</p>
             )}
             {messages.map((m, i) => (
               <p key={i} className={`chat__msg chat__msg--${m.role}`}>{m.text}</p>

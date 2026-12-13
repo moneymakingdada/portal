@@ -22,7 +22,7 @@ function NewKeyReveal({ created, onDismiss }) {
     <section className="reveal" aria-labelledby="reveal-title">
       <h2 id="reveal-title" className="reveal__title">Copy your new key now</h2>
       <p className="reveal__text">
-        This is the only time the full key is shown. Store it somewhere safe, like your server's environment variables.
+        This is the only time the full key is shown. Store it somewhere safe, like your server’s environment variables.
       </p>
       <div className="reveal__row">
         <code className="reveal__key" data-testid="new-key-secret">{created.secret}</code>
@@ -31,7 +31,7 @@ function NewKeyReveal({ created, onDismiss }) {
           <span aria-live="polite">{copied ? "Copied" : "Copy"}</span>
         </button>
       </div>
-      <button type="button" className="btn btn--link" onClick={onDismiss}>I've saved it</button>
+      <button type="button" className="btn btn--link" onClick={onDismiss}>I’ve saved it</button>
     </section>
   );
 }

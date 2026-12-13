@@ -27,7 +27,7 @@ function savePending(pending) {
   try {
     sessionStorage.setItem(STORAGE_KEY, JSON.stringify(pending));
   } catch {
-    /* storage unavailable: resuming after refresh just won't work */
+    /* storage unavailable: resuming after refresh just won’t work */
   }
 }
 
@@ -46,7 +46,7 @@ const clock = (seconds) => `${Math.floor(seconds / 60)}:${String(seconds % 60).p
 
 export default function Signup() {
   const [pending, setPending] = useState(loadPending);
-  const [form, setForm] = useState(EMPTY_FORM);   // kept in memory so "use a different number" doesn't wipe it
+  const [form, setForm] = useState(EMPTY_FORM);   // kept in memory so "use a different number" doesn’t wipe it
   const [notice, setNotice] = useState(null);
 
   const update = (next) => {
@@ -62,7 +62,7 @@ export default function Signup() {
   return (
     <AuthLayout
       title={pending ? "Check your phone" : "Create your account"}
-      subtitle={pending ? null : "Start with a free test key. We'll text a code to confirm your number."}
+      subtitle={pending ? null : "Start with a free test key. We’ll text a code to confirm your number."}
       footer={<>Already have an account? <Link to="/login">Log in</Link></>}
     >
       {pending ? (
@@ -101,7 +101,7 @@ function DetailsStep({ form, setForm, notice, onSent }) {
   async function submit(event) {
     event.preventDefault();
     if (versionIssue) return;
-    if (!form.accept_terms) {                 // say so, don't just leave the button doing nothing
+    if (!form.accept_terms) {                 // say so, don’t just leave the button doing nothing
       setTermsProblem(TERMS_PROMPT);
       termsBox.current?.focus();
       return;
@@ -137,13 +137,13 @@ function DetailsStep({ form, setForm, notice, onSent }) {
       {notice && <div className="notice notice--info" role="status">{notice}</div>}
       {versionIssue === "page_old" && (
         <div className="notice notice--error" role="alert">
-          We've updated our Terms and Privacy Policy since this page loaded. Reload to read the latest version, then sign up.{" "}
+          We’ve updated our Terms and Privacy Policy since this page loaded. Reload to read the latest version, then sign up.{" "}
           <button type="button" className="btn btn--link" onClick={() => window.location.reload()}>Reload page</button>
         </div>
       )}
       {versionIssue === "server_old" && (
         <div className="notice notice--error" role="alert">
-          We're in the middle of an update. Please wait a few minutes, then try again.{" "}
+          We’re in the middle of an update. Please wait a few minutes, then try again.{" "}
           <button type="button" className="btn btn--link" onClick={checkVersion}>Check again</button>
         </div>
       )}
@@ -156,7 +156,7 @@ function DetailsStep({ form, setForm, notice, onSent }) {
         value={form.email} onChange={set("email")} error={fieldError(error, "email")} />
       <TextField label="Mobile number" type="tel" name="phone" autoComplete="tel" inputMode="tel" required
         prefix="+233" placeholder="24 123 4567"
-        hint="We'll text a 6-digit code to this number."
+        hint="We’ll text a 6-digit code to this number."
         value={form.phone} onChange={set("phone")} error={fieldError(error, "phone")} />
       <TextField label="Password" name="password" autoComplete="new-password" required
         type={showPassword ? "text" : "password"}

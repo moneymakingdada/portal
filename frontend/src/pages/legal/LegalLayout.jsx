@@ -20,7 +20,7 @@ export function ContactDetails() {
 export default function LegalLayout({ title, summary, sections }) {
   useEffect(() => {
     const previous = document.title;
-    document.title = `${title} · ${APP_NAME}`;
+    document.title = `${title} | ${APP_NAME}`;
     return () => { document.title = previous; };
   }, [title]);
 

@@ -7,14 +7,14 @@ export default function AuthLayout({ title, subtitle, children, footer }) {
       <aside className="auth__aside on-dark">
         <Logo light />
         <div className="auth__pitch">
-          <p className="auth__pitch-title">Confirm a phone number in the time it takes to read a text.</p>
+          <p className="auth__pitch-title">Message your customers under your own name.</p>
           <ul className="auth__points">
-            <li>Free test keys: no SMS is sent and nothing is charged.</li>
+            <li>Send to one customer or paste a whole list, from the dashboard or the API.</li>
             <li>Ghana numbers in any format: 024…, 233… or +233…</li>
-            <li>A prepaid GHS wallet with a ledger you can read line by line.</li>
+            <li>Test keys are free and send nothing. Live sends come from a prepaid GHS wallet.</li>
           </ul>
         </div>
-        <p className="auth__aside-foot">Phone verification for apps in Ghana.</p>
+        <p className="auth__aside-foot">SMS and phone verification for Ghana.</p>
       </aside>
 
       <main className="auth__main">

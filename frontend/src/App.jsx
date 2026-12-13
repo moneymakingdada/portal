@@ -18,6 +18,7 @@ import Quickstart from "./pages/dashboard/Quickstart";
 import Privacy from "./pages/legal/Privacy";
 import Terms from "./pages/legal/Terms";
 import SenderIds from "./pages/dashboard/SenderIds";
+import Logo from "./components/Logo";
 import { Loading } from "./components/ui";
 
 function FullPageLoading() {
@@ -44,11 +45,16 @@ function PublicOnly({ children }) {
 function NotFound() {
   return (
     <div className="fullpage">
-      <div>
+      <main className="notfound">
+        <Logo />
+        <p className="notfound__code">Error 404</p>
         <h1 className="notfound__title">Page not found</h1>
-        <p className="notfound__text">That address doesn't lead anywhere.</p>
-        <Link to="/" className="btn btn--forest">Back to the home page</Link>
-      </div>
+        <p className="notfound__text">That address doesn’t lead anywhere. It may have moved, or the link may have a typo.</p>
+        <div className="notfound__actions">
+          <Link to="/" className="btn btn--forest">Back to the home page</Link>
+          <Link to="/dashboard" className="btn btn--outline">Open your dashboard</Link>
+        </div>
+      </main>
     </div>
   );
 }

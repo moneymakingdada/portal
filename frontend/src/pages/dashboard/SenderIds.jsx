@@ -63,7 +63,7 @@ export default function SenderIds() {
     event.preventDefault();
     const problems = {};
     if (!name.trim()) problems.name = "Enter the name you want to send as.";
-    if (purpose.trim().length < 10) problems.purpose = "Describe what you'll send (at least 10 characters).";
+    if (purpose.trim().length < 10) problems.purpose = "Describe what you’ll send (at least 10 characters).";
     if (!letter) problems.letter = "Upload your signed letter of authorization.";
     if (!supporting) problems.supporting = `Upload your ${supportingLabel.toLowerCase()}.`;
     if (Object.values({ ...localErrors, ...problems }).some(Boolean)) {
@@ -131,7 +131,7 @@ export default function SenderIds() {
         <h2 id="request-title" className="panel__title">Request a sender ID</h2>
         {sent && (
           <div className="notice notice--ok" role="status">
-            Request for “{sent}” sent. We'll review your documents, then ask the networks to whitelist the name, which can
+            Request for “{sent}” sent. We’ll review your documents, then ask the networks to whitelist the name, which can
             take up to 72 hours.
           </div>
         )}
@@ -156,17 +156,17 @@ export default function SenderIds() {
             <legend className="field__label">This name is for</legend>
             <label className={`mode__option${!business ? " is-selected" : ""}`}>
               <input type="radio" name="sender_kind" checked={!business} onChange={() => setBusiness(false)} />
-              <span><strong>An individual</strong> You'll upload your Ghana Card.</span>
+              <span><strong>An individual</strong> You’ll upload your Ghana Card.</span>
             </label>
             <label className={`mode__option${business ? " is-selected" : ""}`}>
               <input type="radio" name="sender_kind" checked={business} onChange={() => setBusiness(true)} />
-              <span><strong>A business</strong> You'll upload its registration certificate.</span>
+              <span><strong>A business</strong> You’ll upload its registration certificate.</span>
             </label>
           </fieldset>
 
           <p className="field__hint">
-            Don't have a letter yet?{" "}
-            <a href={templateUrl}>Download the sample letter</a>. It's pre-filled with your details. Fill in the
+            Don’t have a letter yet?{" "}
+            <a href={templateUrl}>Download the sample letter</a>. It’s pre-filled with your details. Fill in the
             highlighted blanks, sign it, then save or scan it as a PDF or Word file.
           </p>
 
