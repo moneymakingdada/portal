@@ -217,6 +217,7 @@
 .tplcard__title { font-size: 1.2rem; }
 .tplcard__hint { margin-top: 0.25rem; font-size: 0.85rem; color: var(--muted); }
 .tplcard__body { color: var(--ink-soft); line-height: 1.6; min-height: 3.2em; }
+.tplcard__body + .tplcard__actions { margin-top: 1rem; }
 .tplcard__form { display: grid; gap: 1rem; }
 
 @media (max-width: 720px) {
@@ -284,3 +285,26 @@
 .bulk__body { max-width: 16rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .bulk__review .notice { margin-bottom: 1rem; }
 @media (max-width: 720px) { .bulk__split { grid-template-columns: minmax(0, 1fr); } }
+
+/* Template library */
+.blank { padding: 0 0.3em; border-radius: 4px; background: var(--warn-bg); color: var(--warn); font-weight: 600; white-space: nowrap; }
+.blanknote { margin-top: 0.5rem; padding: 0.55rem 0.8rem; border-radius: var(--radius-m, 8px); background: var(--warn-bg); color: var(--warn); font-size: 0.9rem; }
+.tabs { display: flex; gap: 0.25rem; margin-bottom: 1.5rem; border-bottom: 1px solid var(--line); }
+.tab { padding: 0.65rem 1.1rem; border: 0; border-bottom: 3px solid transparent; background: none; font: inherit; font-weight: 600; color: var(--muted); cursor: pointer; }
+.tab:hover { color: var(--ink); }
+.tab[aria-selected="true"] { color: var(--forest-800); border-bottom-color: var(--gold-500); }
+.tab__count { margin-left: 0.4rem; font-size: 0.8rem; font-weight: 600; color: var(--muted); }
+.libhead { display: grid; gap: 1rem; margin-bottom: 1.25rem; }
+.libsearch { max-width: 28rem; }
+.industries { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.industry { padding: 0.45rem 0.9rem; border: 1px solid var(--line); border-radius: 999px; background: var(--paper); font: inherit; font-size: 0.9rem; color: var(--ink-soft); cursor: pointer; }
+.industry:hover { border-color: var(--forest-600); color: var(--ink); }
+.industry[aria-pressed="true"] { background: var(--forest-800); border-color: var(--forest-800); color: #fff; }
+.libsection { margin-top: 1.75rem; }
+.libsection__title { font-size: 1.1rem; margin-bottom: 0.75rem; }
+.libsection__sub { margin: -0.4rem 0 0.9rem; font-size: 0.9rem; color: var(--muted); }
+.libgroup { margin-top: 2rem; }
+.libgroup__title { font-size: 1.35rem; }
+.libgroup__sub { margin-top: 0.2rem; color: var(--muted); font-size: 0.925rem; }
+.tplcard__saved { color: var(--ok); font-weight: 600; font-size: 0.9rem; }
+.tplcard__path { margin-top: 0.25rem; font-size: 0.85rem; color: var(--muted); }

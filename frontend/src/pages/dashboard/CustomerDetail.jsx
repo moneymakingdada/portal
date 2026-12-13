@@ -4,8 +4,10 @@ import { IconArrowLeft } from "../../components/icons";
 import { EmptyState, ErrorNote, Loading, StatusBadge, TextField } from "../../components/ui";
 import { APP_NAME } from "../../config";
 import { api, fieldError } from "../../lib/api";
+import TemplatePicker from "../../components/TemplatePicker";
 import { useAuth } from "../../lib/auth";
 import { formatDate, formatDateTime, ghs } from "../../lib/format";
+import { findBlanks, previewBody, useTemplateLibrary } from "../../lib/templates";
 import { useApi } from "../../lib/useApi";
 import { notifyWalletChanged } from "../../lib/walletEvents";
 
@@ -13,12 +15,6 @@ const CATEGORY_LABELS = {
   thank_you: "Thank you", birthday: "Birthday", holiday: "Holiday", welcome: "Welcome", custom: "Custom",
 };
 const SENDABLE_CATEGORIES = ["thank_you", "birthday", "holiday", "welcome"];
-
-function renderPreview(body, { customerName, businessName }) {
-  return body
-    .replaceAll("{customer_name}", customerName || "there")
-    .replaceAll("{business_name}", businessName || "");
-}
 
 function EditCustomerForm({ customer, onSaved, onCancel }) {
   const [form, setForm] = useState({
@@ -63,6 +59,7 @@ export function Compose({ customerId, customerName, onSent }) {
   const { user } = useAuth();
   const businessName = user.organization?.name || "";
   const templates = useApi("/templates");
+  const library = useTemplateLibrary();
   const senders = useApi("/sender-ids");
   const approved = (senders.data?.results ?? []).filter((s) => s.status === "approved");
   const [sender, setSender] = useState("");
@@ -73,16 +70,27 @@ export function Compose({ customerId, customerName, onSent }) {
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState(null);
   const [sent, setSent] = useState(null);
+  const [picked, setPicked] = useState("");
 
   const suggested = useMemo(() => {
-    const entry = templates.data?.results.find((t) => t.category === category);
-    return entry ? renderPreview(entry.body, { customerName, businessName }) : "";
+    const entry = templates.data?.results.find((t) => t.category === category && !t.source);
+    return entry ? previewBody(entry.body, { customerName, businessName }) : "";
   }, [templates.data, category, customerName, businessName]);
 
   useEffect(() => {
     setText(suggested);
     setDirty(false);
+    setPicked("");
   }, [suggested]);
+
+  const savedFromLibrary = (templates.data?.results ?? []).filter((t) => t.source);
+  const blanks = findBlanks(text, library.blanks);
+
+  function pick({ body, label }) {
+    setText(previewBody(body, { customerName, businessName }));
+    setDirty(true);
+    setPicked(label);
+  }
 
   async function send(e) {
     e.preventDefault();
@@ -119,14 +127,25 @@ export function Compose({ customerId, customerName, onSent }) {
           placeholder="45.00" value={amount} onChange={(e) => setAmount(e.target.value)} />
       </div>
 
+      <TemplatePicker industries={library.industries} saved={savedFromLibrary} onPick={pick} />
+
       <div className="field">
         <label className="field__label" htmlFor="compose-text">Message</label>
         <textarea id="compose-text" className="field__input compose__textarea" rows={3} maxLength={480}
           value={text} onChange={(e) => { setText(e.target.value); setDirty(true); }} />
         <p className="field__hint">
-          {dirty ? "Edited — this won't change your saved template." : "From your " + CATEGORY_LABELS[category].toLowerCase() + " template."}
+          {picked
+            ? `From the “${picked}” template. Edit it freely; this won't change your saved templates.`
+            : dirty
+              ? "Edited — this won't change your saved template."
+              : "From your " + CATEGORY_LABELS[category].toLowerCase() + " template."}
           {" "}<Link to="/dashboard/templates">Edit templates</Link>
         </p>
+        {blanks.length > 0 && (
+          <p className="blanknote" role="status">
+            Fill in {blanks.map((b) => `[${b}]`).join(", ")} before sending, or take {blanks.length > 1 ? "them" : "it"} out.
+          </p>
+        )}
       </div>
 
       {approved.length > 0 ? (
@@ -143,7 +162,7 @@ export function Compose({ customerId, customerName, onSent }) {
         </p>
       ) : null}
 
-      <button type="submit" className="btn btn--forest" disabled={busy || !text.trim()}>
+      <button type="submit" className="btn btn--forest" disabled={busy || !text.trim() || blanks.length > 0}>
         {busy ? "Sending…" : "Send message"}
       </button>
       {error && <div className="notice notice--error" role="alert">{error.message}</div>}

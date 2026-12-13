@@ -83,8 +83,9 @@ const GROUPS = [
     title: "Customers and templates",
     items: [
       { name: "Customers", status: "available", text: "Keep names, numbers, emails and birthdays. Bulk sends can save the people you message as customers." },
+      { name: "Template library", status: "available", text: "Ready-made messages grouped by industry and category, such as order updates, appointment reminders and fee notices. Save the ones you like, then fill in the blanks like [time] when you send." },
       { name: "Your own templates", status: "available", text: "Keep the suggested wording, or write your own for any category. It becomes your default from then on." },
-      { name: "Automatic birthday messages", status: "available", text: "Every customer with a birthday on file gets your birthday message on the day. It's on by default, and you can switch it off on your Customers page." },
+      { name: "Automatic birthday messages", status: "available", text: "Every customer with a birthday on file gets your birthday message on the day, or a library message you pick for it. It's on by default, and you can switch it off on your Customers page." },
     ],
   },
   {

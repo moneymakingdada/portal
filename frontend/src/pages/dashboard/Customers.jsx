@@ -28,7 +28,10 @@ function BirthdayToggle() {
         <div>
           <h2 id="birthday-toggle-title" className="panel__title panel__title--small">Automatic birthday messages</h2>
           <p className="panel__text panel__text--tight">
-            Send your birthday template to a customer automatically on their birthday, once a day.
+            {data?.birthday_template
+              ? "Send the library message you picked to a customer automatically on their birthday, once a day. "
+              : "Send your birthday template to a customer automatically on their birthday, once a day. "}
+            <Link to="/dashboard/templates">Change the message</Link>
           </p>
         </div>
         <label className="switch">

@@ -3,6 +3,7 @@ signed-in user's organization."""
 import logging
 from datetime import timedelta
 
+from django.core.exceptions import ValidationError
 from django.db import transaction
 from django.http import HttpResponse
 from django.db.models import Count, Prefetch, Q
@@ -42,7 +43,10 @@ from .serializers import (
     SenderIdSerializer,
     SuppressionSerializer,
 )
+from .template_library import BLANKS, LIBRARY, blanks_in
 from .templates import CATEGORIES, SUGGESTED_TEMPLATES
+
+MAX_TEMPLATES = 60
 
 logger = logging.getLogger(__name__)
 
@@ -178,19 +182,44 @@ class LedgerListView(OrgRequiredMixin, generics.ListAPIView):
 
 
 class OrganizationSettingsView(OrgRequiredMixin, APIView):
-    """A couple of organization-level toggles - deliberately not a full
-    settings page, since there's only one setting so far."""
+    """A couple of organization-level settings - deliberately not a full settings page."""
+
+    def _data(self, org):
+        return {"name": org.name, "birthday_messages_enabled": org.birthday_messages_enabled,
+                "birthday_template": str(org.birthday_template_id) if org.birthday_template_id else None}
 
     def get(self, request):
-        org = self.org()
-        return Response({"name": org.name, "birthday_messages_enabled": org.birthday_messages_enabled})
+        return Response(self._data(self.org()))
 
     def patch(self, request):
         org = self.org()
+        fields = []
         if "birthday_messages_enabled" in request.data:
             org.birthday_messages_enabled = bool(request.data["birthday_messages_enabled"])
-            org.save(update_fields=["birthday_messages_enabled"])
-        return Response({"name": org.name, "birthday_messages_enabled": org.birthday_messages_enabled})
+            fields.append("birthday_messages_enabled")
+        if "birthday_template" in request.data:
+            chosen = request.data["birthday_template"]
+            if chosen in (None, ""):
+                org.birthday_template = None
+            else:
+                try:
+                    template = MessageTemplate.objects.get(id=chosen, organization=org)
+                except (MessageTemplate.DoesNotExist, ValueError, ValidationError):
+                    raise ApiError("template_not_found", "That template doesn't exist on this account.", 404)
+                if not template.source:
+                    raise ApiError("not_a_library_template",
+                                   "Only wording saved from the library can be picked here. "
+                                   "Your own birthday template is used automatically.", 400)
+                blanks = blanks_in(template.body)
+                if blanks:
+                    raise ApiError("birthday_template_has_blanks",
+                                   f"This one has blanks to fill in ({', '.join(f'[{b}]' for b in blanks)}), "
+                                   "and a birthday message goes out by itself. Edit it first to take them out.", 400)
+                org.birthday_template = template
+            fields.append("birthday_template")
+        if fields:
+            org.save(update_fields=fields)
+        return Response(self._data(org))
 
 
 # ---------------------------------------------------------------------------
@@ -363,8 +392,9 @@ def _to_pesewas(amount):
 class TemplateListCreateView(OrgRequiredMixin, APIView):
     def get(self, request):
         org = self.org()
-        saved = list(MessageTemplate.objects.filter(organization=org).order_by("category", "-is_default"))
-        saved_categories = {t.category for t in saved}
+        saved = list(MessageTemplate.objects.filter(organization=org).select_related("organization")
+                     .order_by("category", "-is_default"))
+        saved_categories = {t.category for t in saved if not t.source}   # library copies don't replace a suggestion
         results = MessageTemplateSerializer(saved, many=True).data
         for category in CATEGORIES:
             if category in saved_categories:
@@ -372,7 +402,8 @@ class TemplateListCreateView(OrgRequiredMixin, APIView):
             suggestion = SUGGESTED_TEMPLATES[category]
             results.append({
                 "id": None, "category": category, "name": suggestion["name"], "body": suggestion["body"],
-                "is_default": True, "is_suggested": True, "created_at": None, "updated_at": None,
+                "is_default": True, "is_suggested": True, "source": "", "used_for_birthday": False,
+                "created_at": None, "updated_at": None,
             })
         return Response({"results": results})
 
@@ -380,6 +411,12 @@ class TemplateListCreateView(OrgRequiredMixin, APIView):
         org = self.org()
         serializer = MessageTemplateWriteSerializer(data=request.data)
         serializer.is_valid(raise_exception=True)
+        source = serializer.validated_data.get("source")
+        if source and MessageTemplate.objects.filter(organization=org, source=source).exists():
+            raise ApiError("template_already_saved", "You already saved this one. Find it under Your templates.", 409)
+        if MessageTemplate.objects.filter(organization=org).count() >= MAX_TEMPLATES:
+            raise ApiError("too_many_templates",
+                           f"You can keep up to {MAX_TEMPLATES} templates. Delete one you don't use to add another.", 400)
         with transaction.atomic():
             if serializer.validated_data.get("is_default"):
                 MessageTemplate.objects.filter(
@@ -387,6 +424,14 @@ class TemplateListCreateView(OrgRequiredMixin, APIView):
                 ).update(is_default=False)
             template = serializer.save(organization=org)
         return Response(MessageTemplateSerializer(template).data, status=status.HTTP_201_CREATED)
+
+
+class TemplateLibraryView(OrgRequiredMixin, APIView):
+    """GET /api/templates/library - the built-in wording, by industry and what the message is for."""
+
+    def get(self, request):
+        self.org()
+        return Response({"industries": LIBRARY, "blanks": list(BLANKS)})
 
 
 class TemplateDetailView(OrgRequiredMixin, APIView):
@@ -397,6 +442,11 @@ class TemplateDetailView(OrgRequiredMixin, APIView):
         template = self._get(pk)
         serializer = MessageTemplateWriteSerializer(template, data=request.data, partial=True)
         serializer.is_valid(raise_exception=True)
+        body = serializer.validated_data.get("body")
+        if body is not None and template.organization.birthday_template_id == template.id and blanks_in(body):
+            raise ApiError("birthday_template_has_blanks",
+                           "This is your automatic birthday message, so it can't have blanks to fill in. "
+                           "Pick another one for birthdays first.", 400)
         with transaction.atomic():
             if serializer.validated_data.get("is_default"):
                 MessageTemplate.objects.filter(

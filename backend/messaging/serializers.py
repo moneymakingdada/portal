@@ -84,11 +84,16 @@ class CustomerWriteSerializer(CustomerSerializer):
 # ---------------------------------------------------------------------------
 class MessageTemplateSerializer(serializers.ModelSerializer):
     is_suggested = serializers.SerializerMethodField()
+    used_for_birthday = serializers.SerializerMethodField()
 
     class Meta:
         model = MessageTemplate
-        fields = ["id", "category", "name", "body", "is_default", "is_suggested", "created_at", "updated_at"]
-        read_only_fields = ["id", "is_suggested", "created_at", "updated_at"]
+        fields = ["id", "category", "name", "body", "is_default", "is_suggested", "source", "used_for_birthday",
+                  "created_at", "updated_at"]
+        read_only_fields = ["id", "is_suggested", "source", "used_for_birthday", "created_at", "updated_at"]
+
+    def get_used_for_birthday(self, obj):
+        return obj.organization.birthday_template_id == obj.id
 
     def get_is_suggested(self, obj):
         return False  # always False for real rows; the suggested-defaults list is synthesized in the view
@@ -97,12 +102,26 @@ class MessageTemplateSerializer(serializers.ModelSerializer):
 class MessageTemplateWriteSerializer(serializers.ModelSerializer):
     class Meta:
         model = MessageTemplate
-        fields = ["category", "name", "body", "is_default"]
+        fields = ["category", "name", "body", "is_default", "source"]
 
     def validate_body(self, value):
         if not value.strip():
             raise serializers.ValidationError("Template text can't be empty.")
         return value
+
+    def validate_source(self, value):
+        from .template_library import BY_ID
+        if value and value not in BY_ID:
+            raise serializers.ValidationError("That isn't a template in the library.")
+        return value
+
+    def validate(self, attrs):
+        if self.instance is not None:
+            attrs.pop("source", None)          # where a template came from never changes after it is saved
+        elif attrs.get("source"):
+            attrs["category"] = MessageTemplate.Category.CUSTOM    # library wording is saved as its own entry,
+            attrs["is_default"] = False                            # never as a category's default
+        return attrs
 
 
 # ---------------------------------------------------------------------------

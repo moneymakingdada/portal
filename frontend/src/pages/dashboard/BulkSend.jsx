@@ -1,8 +1,10 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { EmptyState, ErrorNote, Loading, PageHeader } from "../../components/ui";
+import TemplatePicker from "../../components/TemplatePicker";
 import { api } from "../../lib/api";
 import { formatDateTime, ghs, number, pluralize } from "../../lib/format";
+import { findBlanks, useTemplateLibrary } from "../../lib/templates";
 import { useApi } from "../../lib/useApi";
 import { notifyWalletChanged } from "../../lib/walletEvents";
 
@@ -154,6 +156,7 @@ function ReviewPanel({ review, sending, onSend, error }) {
 
 export default function BulkSend() {
   const templates = useApi("/templates");
+  const library = useTemplateLibrary();
   const senders = useApi("/sender-ids");
   const recent = useApi("/bulk");
 
@@ -175,13 +178,27 @@ export default function BulkSend() {
   const token = useRef(null);
 
   const suggested = useMemo(
-    () => templates.data?.results.find((t) => t.category === category)?.body ?? "",
+    () => templates.data?.results.find((t) => t.category === category && !t.source)?.body ?? "",
     [templates.data, category],
   );
+  const [picked, setPicked] = useState("");
   useEffect(() => {
     setText(suggested);
     setDirty(false);
+    setPicked("");
   }, [suggested]);
+  const savedFromLibrary = (templates.data?.results ?? []).filter((t) => t.source);
+  const blanks = findBlanks(text, library.blanks);
+
+  /** Library wording goes in as it is: {first_name} and friends are filled per recipient by the server. */
+  function pickTemplate({ body, label }) {
+    setText(body);
+    setDirty(true);
+    setPicked(label);
+    setReview(null);
+    setError(null);
+    token.current = null;
+  }
 
   const approved = (senders.data?.results ?? []).filter((s) => s.status === "approved");
 
@@ -358,6 +375,8 @@ export default function BulkSend() {
             </div>
           </div>
 
+          <TemplatePicker industries={library.industries} saved={savedFromLibrary} onPick={pickTemplate} />
+
           <div className="field">
             <label className="field__label" htmlFor="bulk-text">Message</label>
             <textarea id="bulk-text" className="field__input compose__textarea" rows={4} maxLength={480}
@@ -368,9 +387,16 @@ export default function BulkSend() {
               {text.length} characters, about {pluralize(smsParts(text), "SMS part")} each.
               Use <code>{"{first_name}"}</code>, <code>{"{customer_name}"}</code> and <code>{"{business_name}"}</code> to
               personalise it; people with no name on file get “there”.{" "}
-              {dirty ? "Edited, so your saved template stays as it is." : "From your template."}{" "}
+              {picked ? `From the “${picked}” template. Edit it freely; your saved templates stay as they are.`
+                : dirty ? "Edited, so your saved template stays as it is." : "From your template."}{" "}
               <Link to="/dashboard/templates">Edit templates</Link>
             </p>
+            {blanks.length > 0 && (
+              <p className="blanknote" role="status">
+                Fill in {blanks.map((b) => `[${b}]`).join(", ")} before sending, or take {blanks.length > 1 ? "them" : "it"} out.
+                Everyone gets the same message, so a blank can't be different for each person.
+              </p>
+            )}
             {fieldErrors.message && <p className="field__error">{fieldErrors.message}</p>}
           </div>
 
@@ -385,7 +411,7 @@ export default function BulkSend() {
           </label>
 
           <div className="senderform__actions">
-            <button type="submit" className="btn btn--outline" disabled={reviewing || sending || !hasInput || !hasMessage}>
+            <button type="submit" className="btn btn--outline" disabled={reviewing || sending || !hasInput || !hasMessage || blanks.length > 0}>
               {reviewing ? "Checking…" : "Review before sending"}
             </button>
             {!hasInput && <span className="field__hint">Paste some numbers or choose a file first.</span>}

@@ -48,6 +48,19 @@ _PLACEHOLDER = re.compile(r"\{(\w+)\}")
 BULK_PLACEHOLDERS = {"business_name", "customer_name", "first_name"}
 
 
+def ensure_no_blanks(value, field_name="body"):
+    """
+    Ensure a required template field is not empty or whitespace-only.
+    """
+    if value is None or not str(value).strip():
+        from common.errors import ApiError
+        raise ApiError(
+            "blank_field",
+            f"{field_name} cannot be blank."
+        )
+
+    return value
+
 def unknown_placeholders(body: str, allowed: set[str]) -> list[str]:
     """Placeholder names used in `body` that aren't in `allowed`, in order of first use."""
     seen: list[str] = []

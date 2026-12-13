@@ -14,6 +14,15 @@ const TEMPLATES = { results: [
   { id: "t1", category: "thank_you", body: "Thank you {first_name}, from {business_name}!" },
   { id: "t2", category: "welcome", body: "Welcome {first_name}." },
 ] };
+const LIBRARY = {
+  blanks: ["time"],
+  industries: [{ id: "edu", name: "Schools", description: "x", categories: [
+    { id: "fees", name: "Fees", templates: [
+      { id: "edu.fees.remind", name: "Fee reminder", body: "Dear {first_name}, fees are due by [time].", blanks: ["time"] },
+      { id: "edu.fees.thanks", name: "Fee received", body: "Thank you {first_name}, fees received.", blanks: [] },
+    ] },
+  ] }],
+};
 const SENDERS = { results: [
   { id: 1, name: "Acme", status: "approved" },
   { id: 2, name: "Pending", status: "pending" },
@@ -52,6 +61,7 @@ describe("BulkSend", () => {
       if (path === "/templates") return Promise.resolve(TEMPLATES);
       if (path === "/sender-ids") return Promise.resolve(SENDERS);
       if (path === "/bulk") return Promise.resolve({ results: [] });
+      if (path === "/templates/library") return Promise.resolve(LIBRARY);
       return Promise.reject(new Error(`unexpected GET ${path}`));
     });
     api.post = vi.fn();
@@ -262,5 +272,60 @@ describe("BulkSend", () => {
     expect(within(row).getByText("38")).toBeInTheDocument();
     expect(within(row).getByText("35")).toBeInTheDocument();
     expect(within(row).getByText("Done")).toBeInTheDocument();
+  });
+
+  describe("starting from an industry template", () => {
+    async function pick(user, name) {
+      await user.selectOptions(await screen.findByLabelText("Start from a template"), "edu");
+      await user.selectOptions(screen.getByLabelText("Template"), name);
+    }
+
+    it("puts the wording in with its name tags intact, and sends it as an edited message", async () => {
+      const user = userEvent.setup();
+      api.post.mockResolvedValue(REVIEW);
+      renderPage();
+      await pick(user, "Fee received");
+      expect(screen.getByLabelText("Message")).toHaveValue("Thank you {first_name}, fees received.");
+      await pasteNumbers(user);
+      await user.click(screen.getByRole("button", { name: /review before sending/i }));
+      await waitFor(() => expect(api.post).toHaveBeenCalled());
+      expect(form().get("message")).toBe("Thank you {first_name}, fees received.");
+    });
+
+    it("won't review while a [blank] remains, and says which", async () => {
+      const user = userEvent.setup();
+      renderPage();
+      await pick(user, "Fee reminder");
+      await pasteNumbers(user);
+      expect(screen.getByRole("status")).toHaveTextContent("Fill in [time]");
+      expect(screen.getByRole("button", { name: /review before sending/i })).toBeDisabled();
+
+      const box = screen.getByLabelText("Message");
+      await user.clear(box);
+      await user.type(box, "Fees are due Friday.");
+      expect(screen.getByRole("button", { name: /review before sending/i })).toBeEnabled();
+    });
+
+    it("drops an earlier review when a different template is picked", async () => {
+      const user = userEvent.setup();
+      api.post.mockResolvedValue(REVIEW);
+      renderPage();
+      await pasteNumbers(user);
+      await user.click(await screen.findByRole("button", { name: /review before sending/i }));
+      expect(await screen.findByRole("button", { name: /send to/i })).toBeInTheDocument();
+      await pick(user, "Fee received");
+      expect(screen.queryByRole("button", { name: /send to/i })).toBeNull();
+    });
+
+    it("never uses a saved library copy as the message-type default", async () => {
+      api.get = vi.fn((path) => path === "/templates"
+        ? Promise.resolve({ results: [{ id: "x", category: "thank_you", body: "LIBRARY COPY", source: "edu.fees.thanks" }, ...TEMPLATES.results] })
+        : path === "/sender-ids" ? Promise.resolve(SENDERS)
+        : path === "/bulk" ? Promise.resolve({ results: [] })
+        : path === "/templates/library" ? Promise.resolve(LIBRARY) : Promise.reject(new Error("x")));
+      renderPage();
+      const message = await screen.findByLabelText("Message");
+      await waitFor(() => expect(message).toHaveValue(TEMPLATES.results[0].body));
+    });
   });
 });

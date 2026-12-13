@@ -24,7 +24,7 @@ from .ledger import InsufficientFunds, debit_message
 from .models import Customer, Message, Suppression
 from .pricing import count_segments, price_for_segments, resolve_sender
 from .services import fail_message
-from .templates import placeholder_context, render_template, resolve_body
+from .templates import ensure_no_blanks, placeholder_context, render_template, resolve_body
 
 logger = logging.getLogger(__name__)
 
@@ -53,7 +53,7 @@ def upsert_customer(org, *, phone: str, name: str = "", email: str = "", birthda
 def send_customer_message(*, org, api_key=None, to=None, customer=None, category=None, template_id=None,
                            message=None, customer_name=None, amount_pesewas=None,
                            sender_id=None, save_customer=True, idempotency_key="",
-                           campaign=None, rate_limit=True) -> dict:
+                           campaign=None, rate_limit=True, record_as=None) -> dict:
     """Send a thank-you, birthday, holiday, welcome or custom message to a
     phone number, optionally attaching it to (and creating) a Customer.
 
@@ -68,6 +68,9 @@ def send_customer_message(*, org, api_key=None, to=None, customer=None, category
       the built-in suggestion if the org hasn't saved one
     - message: custom text, sent as-is (still supports {customer_name} /
       {first_name} / {business_name} / {amount} placeholders)
+
+    `record_as` files the message under that category in the log even when a template_id of
+    another category was used (the birthday run does this for a library message).
 
     `campaign` ties the message to a bulk send. A bulk send turns `rate_limit` off:
     it is one deliberate batch, bounded by its own size limit, not a runaway loop.
@@ -115,6 +118,9 @@ def send_customer_message(*, org, api_key=None, to=None, customer=None, category
             org=org, category=category, template_id=template_id
         )
 
+    if record_as:
+        resolved_category = record_as
+
     if customer is None and save_customer:
         customer = upsert_customer(org, phone=phone, name=customer_name or "")
 
@@ -122,6 +128,7 @@ def send_customer_message(*, org, api_key=None, to=None, customer=None, category
         customer=customer, business_name=org.name, customer_name=customer_name, amount_pesewas=amount_pesewas
     )
     body = render_template(body_template, context)
+    ensure_no_blanks(body)
     segments = count_segments(body)
     cost = price_for_segments(segments)
     is_live = api_key.is_live if api_key else True
@@ -201,10 +208,14 @@ def send_birthday_messages(*, today=None) -> dict:
     for customer in customers:
         org = customer.organization
         idempotency_key = f"birthday:{customer.id}:{today.isoformat()}"
+        # A library message chosen for birthdays is sent by id but still filed as a birthday message.
+        # If it has since been deleted the column is null and the usual birthday template is used.
+        chosen = {"template_id": org.birthday_template_id, "record_as": Message.Category.BIRTHDAY} \
+            if org.birthday_template_id else {"category": Message.Category.BIRTHDAY}
         try:
             send_customer_message(
-                org=org, customer=customer, category=Message.Category.BIRTHDAY,
-                customer_name=customer.name, idempotency_key=idempotency_key,
+                org=org, customer=customer, customer_name=customer.name,
+                idempotency_key=idempotency_key, **chosen,
             )
             sent += 1
         except ApiError as exc:

@@ -30,6 +30,7 @@ def explain_error(code: str) -> str | None:
 HELP = """\
 PRODUCT FACTS (these are all you know about the product; don't invent anything else)
 - {app} is an SMS platform for Ghana: one-time passcodes (OTP), customer messages (thank-you, birthday, holiday, welcome, custom) and bulk SMS. It can be used from the dashboard or the API.
+- Templates: besides the everyday templates (thank-you, birthday, holiday, welcome, custom), the Templates page has a library of ready-made messages grouped by industry and category. Save the ones you like. Some contain blanks in square brackets, like [time]; fill them in before sending, because a message with a blank left in is refused. The same picker ("Start from a template") is on a customer's page and on Bulk SMS. A saved library message without blanks can be used as the automatic birthday message from its card ("Use for birthdays"); until you choose one, your own birthday template is sent.
 - Dashboard pages: Overview, Customers, Bulk SMS, Templates, Messages (every message sent and its status), Sender IDs, API keys, Wallet (top up), Plans, Quickstart (API examples).
 - Wallet: messages are paid for from a prepaid wallet in pesewas (100 pesewas = GHS 1). Top-ups are taken by Paystack (card or Mobile Money) on Paystack's own page. After paying, the wallet page confirms the payment; if the balance hasn't changed, the payment can be re-checked.
 - A message that fails to deliver is refunded to the wallet automatically.

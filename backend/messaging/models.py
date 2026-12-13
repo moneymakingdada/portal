@@ -21,6 +21,9 @@ class Organization(models.Model):
     daily_spend_cap_pesewas = models.BigIntegerField(default=50_000)  # GHS 500
     # Automatic birthday messages to customers (see Customer, MessageTemplate below)
     birthday_messages_enabled = models.BooleanField(default=True)
+    # Wording saved from the template library to send instead of the birthday template. Blank = the usual one.
+    birthday_template = models.ForeignKey(
+        "MessageTemplate", null=True, blank=True, on_delete=models.SET_NULL, related_name="+")
     created_at = models.DateTimeField(auto_now_add=True)
 
     def __str__(self):
@@ -141,6 +144,9 @@ class MessageTemplate(models.Model):
     name = models.CharField(max_length=100)
     body = models.CharField(max_length=480)
     is_default = models.BooleanField(default=False)
+    # Set when the organization saved this wording from the built-in library (messaging/template_library.py),
+    # e.g. "food.orders.order_ready". Such templates are picked by id; they never stand in for a category default.
+    source = models.CharField(max_length=80, blank=True, default="")
     created_at = models.DateTimeField(auto_now_add=True)
     updated_at = models.DateTimeField(auto_now=True)
 
